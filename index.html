@@ -109,7 +109,7 @@ button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
 <script>
 {
 /* ===== ДАННЫЕ: обновляются каждую неделю ===== */
-const DATA = {
+let DATA = {
   updated: '2026-12-04',
   anchor: {date:'2026-12-03', type:'A2'},
   holidays: [],
@@ -259,10 +259,12 @@ document.body.addEventListener('click',e=>{
   const d=e.target.closest('[data-k]');if(d){sel=d.dataset.k;renderWeek();return}
   const c=e.target.closest('[data-t]');if(c){let k=ny().key;if(!isSchool(k))k=nextSchool(k);store.set('ty-anchor',{date:k,type:c.dataset.t,set:ny().key});all()}
 });
+{const c=store.get('ty-data',null);if(c&&c.updated>=DATA.updated)DATA=c}
 all();
 show(store.get('ty-view','today'));
+fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.homework){DATA=j;store.set('ty-data',j);all()}}).catch(()=>{});
 setInterval(()=>{renderNow();renderToday()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){all();fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.homework){DATA=j;store.set('ty-data',j);all()}}).catch(()=>{})}});
 }
 </script>
 </body>

@@ -1,0 +1,60 @@
+{
+ "updated": "2026-12-04",
+ "anchor": {
+  "date": "2026-12-03",
+  "type": "A2"
+ },
+ "holidays": [],
+ "homework": [
+  {
+   "s": "LANG",
+   "text": "Bring your reading book to class",
+   "ru": "Каждый день приносить книгу для чтения",
+   "every": 1
+  },
+  {
+   "s": "PALG",
+   "text": "Mid Term Study guide #15–30",
+   "ru": "Повторение к полугодовому тесту, задания 15–30",
+   "due": "2026-12-07"
+  },
+  {
+   "s": "PALG",
+   "text": "Mid Term Study guide #31–41",
+   "ru": "Повторение к полугодовому тесту, задания 31–41",
+   "due": "2026-12-08"
+  },
+  {
+   "s": "PALG",
+   "text": "MAP (NWEA) Testing",
+   "ru": "Стандартизированное тестирование MAP",
+   "due": "2026-12-08",
+   "tag": "Тест"
+  },
+  {
+   "s": "PALG",
+   "text": "Mid Term Study guide #41–50",
+   "ru": "Повторение к полугодовому тесту, задания 41–50",
+   "due": "2026-12-10"
+  },
+  {
+   "s": "LANG",
+   "text": "Outside reading book interview",
+   "ru": "Интервью по книге для внеклассного чтения",
+   "due": "2026-12-11"
+  },
+  {
+   "s": "PALG",
+   "text": "Make 3 equations like the study guide to share with the class (AI allowed)",
+   "ru": "Составить 3 уравнения по типу study guide, можно с ИИ. Последний день для вопросов",
+   "due": "2026-12-14"
+  },
+  {
+   "s": "PALG",
+   "text": "Mid Term Assessment",
+   "ru": "Полугодовой тест по математике",
+   "due": "2026-12-15",
+   "tag": "Тест"
+  }
+ ]
+}

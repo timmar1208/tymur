@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Виджет Тимура</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f8,#0d0f14);--card:light-dark(#fff,#181b22);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#6a7180,#9aa2b0);--line:light-dark(#e6e8ee,#262a33);--lake:#1f5fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,-apple-system,sans-serif}
+.top{background:var(--lake);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px 22px;border-radius:0 0 28px 28px}
+h1{font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:800}
+.top p{margin:0 0 16px;opacity:.9}
+#copy{font:inherit;font-weight:800;font-size:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:#fff;color:#163f9c}
+#copy.ok{background:#ff5a3c;color:#fff}
+main{padding:8px 16px 40px;max-width:640px;margin:0 auto}
+h2{font-size:20px;margin:22px 4px 8px;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px 16px 14px 36px}
+.card li{margin:0 0 10px}.card li:last-child{margin:0}
+.note{color:var(--mut);font-size:14px;margin:10px 4px}
+textarea{width:100%;height:180px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);color:var(--ink)}
+a{color:var(--lake)}
+</style></head><body>
+<header class="top"><h1>Виджет на главный экран</h1><p>Показывает текущий урок и сроки. Нажатие открывает приложение.</p>
+<button id="copy" type="button">Скопировать код виджета</button></header>
+<main>
+<h2>Установка (один раз)</h2>
+<ol class="card">
+<li>Установите бесплатное приложение <b>Scriptable</b> из App Store: <a href="https://apps.apple.com/app/scriptable/id1405459188">открыть App Store</a>.</li>
+<li>Нажмите синюю кнопку «Скопировать код виджета» выше.</li>
+<li>Откройте Scriptable → <b>+</b> справа вверху → нажмите на пустое поле → «Вставить».</li>
+<li>Нажмите на «Untitled Script» вверху, назовите <b>Тимур</b>, нажмите «Done».</li>
+<li>На главном экране зажмите пустое место → <b>«Изменить»</b> → <b>«Добавить виджет»</b> → <b>Scriptable</b> → выберите размер → «Добавить виджет».</li>
+<li>Зажмите новый виджет → <b>«Изменить виджет»</b> → <b>Script</b>: выберите <b>Тимур</b>. В поле <b>When Interacting</b> выберите <b>Open URL</b>.</li>
+</ol>
+<p class="note">Код вставляется один раз. Домашку виджет сам берёт с сайта, когда я её обновляю. iPhone обновляет виджеты примерно раз в 5–15 минут.</p>
+<h2>Код</h2>
+<textarea id="code" readonly aria-label="Код виджета">// Расписание Тимура: виджет для Scriptable (iPhone)
+// Нажатие на виджет открывает сайт с расписанием и домашкой
+
+// Данные (домашка, день цикла) берутся с сайта, обновлять код не нужно
+const SITE = &#x27;https://timmar1208.github.io/tymur/&#x27;;
+const FM = FileManager.local();
+const CACHE = FM.joinPath(FM.documentsDirectory(), &#x27;tymur-data.json&#x27;);
+let DATA = { anchor: { date: &#x27;2026-12-03&#x27;, type: &#x27;A2&#x27; }, holidays: [], homework: [] };
+try {
+  const r = new Request(SITE + &#x27;data.json?t=&#x27; + Date.now());
+  r.timeoutInterval = 10;
+  DATA = await r.loadJSON();
+  FM.writeString(CACHE, JSON.stringify(DATA));
+} catch (e) {
+  try { if (FM.fileExists(CACHE)) DATA = JSON.parse(FM.readString(CACHE)); } catch (_) {}
+}
+
+// ===== РАСПИСАНИЕ =====
+const C = {
+  ASP:  { n: &#x27;Acad. Support&#x27;, room: &#x27;17&#x27;, c: &#x27;#c9ced8&#x27; },
+  SF:   { n: &#x27;Science Fair&#x27;, room: &#x27;27-LabB&#x27;, c: &#x27;#ff8fb8&#x27; },
+  PE:   { n: &#x27;PE&#x27;, room: &#x27;Gym&#x27;, c: &#x27;#7be08f&#x27; },
+  PALG: { n: &#x27;Pre-Algebra&#x27;, room: &#x27;21&#x27;, c: &#x27;#9cc2ff&#x27; },
+  LANG: { n: &#x27;Language Arts&#x27;, room: &#x27;50&#x27;, c: &#x27;#d2b0ff&#x27; },
+  ESCI: { n: &#x27;Earth Science&#x27;, room: &#x27;26-LabA&#x27;, c: &#x27;#6fe3d8&#x27; },
+  HIST: { n: &#x27;History&#x27;, room: &#x27;19&#x27;, c: &#x27;#f2b98a&#x27; },
+  VID:  { n: &#x27;Video Production&#x27;, room: &#x27;MOV Studio&#x27;, c: &#x27;#ff9a90&#x27; },
+  IMB:  { n: &#x27;Imagineering&#x27;, room: &#x27;19&#x27;, c: &#x27;#ffc266&#x27; },
+  ADV:  { n: &#x27;Advisory&#x27;, room: &#x27;50&#x27;, c: &#x27;#c9ced8&#x27; },
+  NJHS: { n: &#x27;NJHS Club&#x27;, room: &#x27;21&#x27;, c: &#x27;#ffd966&#x27; },
+  STR:  { n: &#x27;Strategy Club&#x27;, room: &#x27;50&#x27;, c: &#x27;#ffd966&#x27; }
+};
+const ORDER = [&#x27;C1&#x27;,&#x27;A1&#x27;,&#x27;B1&#x27;,&#x27;A2&#x27;,&#x27;B2&#x27;,&#x27;C2&#x27;,&#x27;A3&#x27;,&#x27;B3&#x27;,&#x27;A4&#x27;,&#x27;B4&#x27;];
+const D = {
+  A1: { b1: &#x27;ASP&#x27;, adv: 1, b2: &#x27;PALG&#x27;, b3: &#x27;ESCI&#x27;, b4: &#x27;VID&#x27; },
+  B1: { b1: [&#x27;SF&#x27;,&#x27;PE&#x27;], adv: 1, b2: &#x27;LANG&#x27;, b3: &#x27;HIST&#x27;, b4: &#x27;IMB&#x27; },
+  A2: { b1: &#x27;PALG&#x27;, adv: 1, b2: &#x27;ESCI&#x27;, b3: &#x27;VID&#x27;, b4: &#x27;ASP&#x27; },
+  B2: { b1: &#x27;LANG&#x27;, adv: 0, b2: &#x27;HIST&#x27;, lunch: &#x27;NJHS&#x27;, b3: &#x27;IMB&#x27;, b4: &#x27;PE&#x27; },
+  A3: { b1: &#x27;ESCI&#x27;, adv: 1, b2: &#x27;VID&#x27;, b3: &#x27;ASP&#x27;, b4: &#x27;PALG&#x27; },
+  B3: { b1: &#x27;HIST&#x27;, adv: 1, b2: &#x27;IMB&#x27;, b3: [&#x27;SF&#x27;,&#x27;PE&#x27;], b4: &#x27;LANG&#x27; },
+  A4: { b1: &#x27;VID&#x27;, adv: 1, b2: &#x27;ASP&#x27;, b3: &#x27;PALG&#x27;, b4: &#x27;ESCI&#x27; },
+  B4: { b1: &#x27;IMB&#x27;, adv: 0, b2: &#x27;PE&#x27;, lunch: &#x27;NJHS&#x27;, b3: &#x27;LANG&#x27;, b4: &#x27;HIST&#x27; }
+};
+
+const m = s =&gt; { const [h, mi] = s.split(&#x27;:&#x27;).map(Number); return h * 60 + mi; };
+const fmt = x =&gt; Math.floor(x / 60) + &#x27;:&#x27; + String(x % 60).padStart(2, &#x27;0&#x27;);
+const L = (a, b, code) =&gt; ({ a: m(a), b: m(b), code });
+const P = (a, b, label) =&gt; ({ a: m(a), b: m(b), pause: true, label });
+
+function lessons(type) {
+  if (!type) return [];
+  if (type[0] === &#x27;C&#x27;) return [
+    L(&#x27;8:00&#x27;,&#x27;8:40&#x27;,&#x27;ASP&#x27;), L(&#x27;8:45&#x27;,&#x27;9:25&#x27;,&#x27;SF&#x27;), P(&#x27;9:25&#x27;,&#x27;9:50&#x27;,&#x27;Перемена&#x27;),
+    L(&#x27;9:55&#x27;,&#x27;10:35&#x27;,&#x27;PALG&#x27;), L(&#x27;10:40&#x27;,&#x27;11:20&#x27;,&#x27;LANG&#x27;), P(&#x27;11:20&#x27;,&#x27;11:50&#x27;,&#x27;Обед&#x27;),
+    L(&#x27;11:55&#x27;,&#x27;12:35&#x27;,&#x27;ESCI&#x27;), L(&#x27;12:40&#x27;,&#x27;13:20&#x27;,&#x27;HIST&#x27;), P(&#x27;13:20&#x27;,&#x27;13:40&#x27;,&#x27;Перемена&#x27;),
+    L(&#x27;13:45&#x27;,&#x27;14:25&#x27;,&#x27;VID&#x27;), L(&#x27;14:30&#x27;,&#x27;15:15&#x27;,&#x27;STR&#x27;)];
+  const d = D[type], r = [L(&#x27;8:00&#x27;,&#x27;9:25&#x27;,d.b1)];
+  if (d.adv) r.push(L(&#x27;9:25&#x27;,&#x27;9:55&#x27;,&#x27;ADV&#x27;), P(&#x27;9:55&#x27;,&#x27;10:05&#x27;,&#x27;Перемена&#x27;));
+  else r.push(P(&#x27;9:25&#x27;,&#x27;10:05&#x27;,&#x27;Перемена&#x27;));
+  r.push(L(&#x27;10:10&#x27;,&#x27;11:35&#x27;,d.b2));
+  r.push(d.lunch ? L(&#x27;11:35&#x27;,&#x27;12:05&#x27;,d.lunch) : P(&#x27;11:35&#x27;,&#x27;12:05&#x27;,&#x27;Обед&#x27;));
+  r.push(L(&#x27;12:10&#x27;,&#x27;13:35&#x27;,d.b3), P(&#x27;13:35&#x27;,&#x27;13:45&#x27;,&#x27;Перемена&#x27;), L(&#x27;13:50&#x27;,&#x27;15:15&#x27;,d.b4));
+  return r;
+}
+
+// ===== ДАТЫ =====
+const pad = n =&gt; String(n).padStart(2, &#x27;0&#x27;);
+const keyOf = d =&gt; `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toD = k =&gt; { const [y, mo, d] = k.split(&#x27;-&#x27;).map(Number); return new Date(Date.UTC(y, mo - 1, d)); };
+const addD = (k, n) =&gt; { const d = toD(k); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const isSchool = k =&gt; { const w = toD(k).getUTCDay(); return w &gt; 0 &amp;&amp; w &lt; 6 &amp;&amp; !DATA.holidays.includes(k); };
+const nextSchool = k =&gt; { let x = addD(k, 1); for (let i = 0; i &lt; 30 &amp;&amp; !isSchool(x); i++) x = addD(x, 1); return x; };
+const WD = [&#x27;Вс&#x27;,&#x27;Пн&#x27;,&#x27;Вт&#x27;,&#x27;Ср&#x27;,&#x27;Чт&#x27;,&#x27;Пт&#x27;,&#x27;Сб&#x27;];
+const short = k =&gt; { const d = toD(k); return `${WD[d.getUTCDay()]} ${d.getUTCDate()}`; };
+
+function typeFor(k) {
+  const a = DATA.anchor; if (!a || !isSchool(k)) return null;
+  let n = 0;
+  if (k &gt; a.date) { let x = a.date; while (x &lt; k) { x = addD(x, 1); if (isSchool(x)) n++; } }
+  else if (k &lt; a.date) { let x = k; while (x &lt; a.date) { x = addD(x, 1); if (isSchool(x)) n--; } }
+  return ORDER[((ORDER.indexOf(a.type) + n) % 10 + 10) % 10];
+}
+
+const codes = c =&gt; Array.isArray(c) ? c : [c];
+const nameOf = c =&gt; codes(c).map(x =&gt; C[x].n).join(&#x27; / &#x27;);
+const roomOf = c =&gt; codes(c).map(x =&gt; C[x].room).join(&#x27; / &#x27;);
+const colorOf = c =&gt; C[codes(c)[0]].c;
+const mins = n =&gt; n &lt; 60 ? `${n} мин` : `${Math.floor(n / 60)} ч ${n % 60} мин`;
+
+// ===== СОСТОЯНИЕ =====
+const now = new Date();
+const today = keyOf(now);
+const tmin = now.getHours() * 60 + now.getMinutes();
+const tType = typeFor(today);
+const tList = lessons(tType);
+
+let st = {};
+const cur = tList.find(x =&gt; tmin &gt;= x.a &amp;&amp; tmin &lt; x.b);
+const nxt = tList.find(x =&gt; !x.pause &amp;&amp; x.a &gt; tmin);
+if (tList.length &amp;&amp; tmin &lt; tList[0].a) st = { mode: &#x27;before&#x27;, les: tList[0], type: tType, list: tList };
+else if (cur &amp;&amp; !cur.pause) st = { mode: &#x27;lesson&#x27;, les: cur, next: nxt, type: tType, list: tList };
+else if (tList.length &amp;&amp; (cur || nxt)) st = { mode: &#x27;pause&#x27;, label: cur ? cur.label : &#x27;Переход&#x27;, les: nxt, type: tType, list: tList };
+else {
+  const nk = nextSchool(today), nt = typeFor(nk), nl = lessons(nt);
+  st = { mode: &#x27;off&#x27;, day: nk, type: nt, list: nl, les: nl.find(x =&gt; !x.pause) };
+}
+
+const allHw = DATA.homework
+  .filter(h =&gt; h.every || (h.due &amp;&amp; h.due &gt;= today))
+  .sort((a, b) =&gt; (a.every ? &#x27;0&#x27; : a.due) &lt; (b.every ? &#x27;0&#x27; : b.due) ? -1 : 1);
+const hw = allHw;
+
+// ===== ВИДЖЕТ =====
+const fam = config.widgetFamily || &#x27;large&#x27;;
+const W = new ListWidget();
+const g = new LinearGradient();
+g.colors = [new Color(&#x27;#2466e0&#x27;), new Color(&#x27;#163f9c&#x27;)];
+g.locations = [0, 1];
+W.backgroundGradient = g;
+W.setPadding(14, 14, 14, 14);
+W.url = SITE;
+
+const WHITE = Color.white(), DIM = new Color(&#x27;#ffffff&#x27;, 0.72), CORAL = new Color(&#x27;#ff7a5c&#x27;);
+function t(stack, s, size, opts = {}) {
+  const x = stack.addText(String(s));
+  x.font = opts.bold ? Font.boldSystemFont(size) : opts.heavy ? Font.heavySystemFont(size) : Font.systemFont(size);
+  x.textColor = opts.color || WHITE;
+  x.lineLimit = opts.lines || 1;
+  x.minimumScaleFactor = 0.7;
+  return x;
+}
+function bar(stack, pct, width) {
+  const h = 6, ctx = new DrawContext();
+  ctx.size = new Size(width, h); ctx.opaque = false; ctx.respectScreenScale = true;
+  const bg = new Path(); bg.addRoundedRect(new Rect(0, 0, width, h), 3, 3);
+  ctx.addPath(bg); ctx.setFillColor(new Color(&#x27;#ffffff&#x27;, 0.25)); ctx.fillPath();
+  const fg = new Path(); fg.addRoundedRect(new Rect(0, 0, Math.max(h, width * pct), h), 3, 3);
+  ctx.addPath(fg); ctx.setFillColor(CORAL); ctx.fillPath();
+  const img = stack.addImage(ctx.getImage());
+  img.imageSize = new Size(width, h);
+}
+
+function nowBlock(s, compact) {
+  const head = s.addStack(); head.centerAlignContent();
+  const lab = { lesson: &#x27;Сейчас&#x27;, pause: st.label, before: &#x27;Первый урок&#x27;, off: &#x27;Дальше&#x27; }[st.mode];
+  t(head, lab + (st.type ? ` · ${st.type}` : &#x27;&#x27;), 12, { bold: true, color: DIM });
+  head.addSpacer();
+  if (st.mode === &#x27;off&#x27; &amp;&amp; st.day) t(head, short(st.day), 12, { bold: true, color: DIM });
+  s.addSpacer(4);
+  if (!st.les) { t(s, &#x27;Уроков нет&#x27;, compact ? 18 : 22, { heavy: true }); return; }
+  t(s, nameOf(st.les.code), compact ? 18 : 22, { heavy: true, lines: 2 });
+  t(s, `${fmt(st.les.a)}–${fmt(st.les.b)} · каб. ${roomOf(st.les.code)}`, 13, { color: DIM });
+  if (st.mode === &#x27;lesson&#x27;) {
+    s.addSpacer(6);
+    bar(s, (tmin - st.les.a) / (st.les.b - st.les.a), compact ? 125 : 140);
+    s.addSpacer(3);
+    t(s, `осталось ${mins(st.les.b - tmin)}`, 12, { bold: true });
+    if (!compact &amp;&amp; st.next) { s.addSpacer(6); t(s, `Дальше ${fmt(st.next.a)}: ${nameOf(st.next.code)}`, 12, { color: DIM, lines: 2 }); }
+  } else if (st.mode === &#x27;pause&#x27; || st.mode === &#x27;before&#x27;) {
+    s.addSpacer(4);
+    t(s, `через ${mins(st.les.a - tmin)}`, 12, { bold: true });
+  }
+}
+
+function hwBlock(s, n) {
+  t(s, &#x27;Ближайшие сроки&#x27;, 12, { bold: true, color: DIM });
+  s.addSpacer(4);
+  if (!hw.length) { t(s, &#x27;Заданий нет&#x27;, 13, { bold: true }); return; }
+  for (const h of hw.slice(0, n)) {
+    const r = s.addStack(); r.centerAlignContent(); r.spacing = 6;
+    const dot = r.addStack(); dot.size = new Size(8, 8); dot.cornerRadius = 3; dot.backgroundColor = new Color(C[h.s] ? C[h.s].c : &#x27;#ffffff&#x27;);
+    t(r, h.every ? &#x27;Каждый день&#x27; : short(h.due), 12, { bold: true, color: h.test ? CORAL : WHITE });
+    t(r, h.text, 12, { color: h.test ? CORAL : WHITE });
+    s.addSpacer(3);
+  }
+}
+
+function dayList(s, list, fromMin) {
+  const items = list.filter(x =&gt; !x.pause &amp;&amp; x.b &gt; fromMin).slice(0, 6);
+  for (const x of items) {
+    const r = s.addStack(); r.centerAlignContent(); r.spacing = 8;
+    const tt = r.addStack(); tt.size = new Size(40, 0); t(tt, fmt(x.a), 13, { bold: true });
+    const dot = r.addStack(); dot.size = new Size(8, 8); dot.cornerRadius = 3; dot.backgroundColor = new Color(colorOf(x.code));
+    const isCur = st.mode === &#x27;lesson&#x27; &amp;&amp; x === st.les;
+    t(r, nameOf(x.code), 13, { bold: isCur, color: isCur ? CORAL : WHITE });
+    r.addSpacer();
+    t(r, roomOf(x.code), 11, { color: DIM });
+    s.addSpacer(3);
+  }
+}
+
+if (fam === &#x27;small&#x27;) {
+  nowBlock(W, true);
+  W.addSpacer();
+} else if (fam === &#x27;medium&#x27;) {
+  const row = W.addStack(); row.spacing = 12;
+  const l = row.addStack(); l.layoutVertically(); l.size = new Size(150, 0);
+  nowBlock(l, true); l.addSpacer();
+  const r = row.addStack(); r.layoutVertically();
+  hwBlock(r, 5); r.addSpacer();
+} else {
+  nowBlock(W, false);
+  W.addSpacer(10);
+  const isToday = st.mode !== &#x27;off&#x27;;
+  t(W, isToday ? &#x27;Сегодня дальше&#x27; : `Уроки ${st.day ? short(st.day) : &#x27;&#x27;}`, 12, { bold: true, color: DIM });
+  W.addSpacer(4);
+  dayList(W, st.list || [], isToday ? tmin : 0);
+  W.addSpacer(8);
+  hwBlock(W, 4);
+  W.addSpacer();
+}
+
+// Обновлять на границе ближайшего урока, но не реже чем раз в 15 минут
+const edges = (tList || []).flatMap(x =&gt; [x.a, x.b]).filter(x =&gt; x &gt; tmin).sort((a, b) =&gt; a - b);
+const nextEdge = edges.length ? edges[0] - tmin : 15;
+W.refreshAfterDate = new Date(Date.now() + Math.min(Math.max(nextEdge, 1), 15) * 60000);
+
+if (config.runsInWidget) Script.setWidget(W);
+else await W.presentLarge();
+Script.complete();
+</textarea>
+<p class="note">Если кнопка не сработала: нажмите в поле с кодом → «Выбрать всё» → «Скопировать». <a href="./">← Назад в приложение</a></p>
+</main>
+<script>{const b=document.getElementById('copy'),ta=document.getElementById('code');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.focus();ta.select();try{document.execCommand('copy')}catch(_){}}
+b.textContent='Скопировано ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Скопировать код виджета';b.classList.remove('ok')},2500)})}</script>
+</body></html>
