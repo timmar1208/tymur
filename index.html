@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Тимур">
+<meta name="theme-color" content="#1f5fd6">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Тимур</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f8,#0d0f14);--card:light-dark(#ffffff,#181b22);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#6a7180,#9aa2b0);--line:light-dark(#e6e8ee,#262a33);--lake:#1f5fd6;--now:#ff5a3c;--ok:#2e9e4a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+.top{background:var(--lake);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 22px;border-radius:0 0 28px 28px}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;opacity:.9}
+.hdr b{font-weight:800}
+.lab{font-size:14px;opacity:.85;margin-top:16px;display:flex;align-items:center;gap:8px}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--now);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,90,60,.7)}70%{box-shadow:0 0 0 9px rgba(255,90,60,0)}100%{box-shadow:0 0 0 0 rgba(255,90,60,0)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.top h1{font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 4px;font-weight:800}
+.sub{font-size:15px;opacity:.85}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:5px;margin:14px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--now);border-radius:5px}
+.left{display:flex;justify-content:space-between;font-size:15px}
+.left b{font-size:18px}
+.nx{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);font-size:15px}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+h2{font-size:22px;font-weight:800;margin:6px 4px 10px;letter-spacing:-.01em}
+h3{font-size:14px;font-weight:700;color:var(--mut);margin:18px 6px 6px}
+.card{background:var(--card);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .n{font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.25}
+.row .d{color:var(--mut);font-size:14px}
+.row.pause{padding:7px 14px}.row.pause .t,.row.pause .n{font-size:14px;font-weight:500;color:var(--mut)}
+.row.cur{background:color-mix(in srgb,var(--now) 12%,var(--card))}
+.row.done{opacity:.45}
+.dot{width:11px;height:11px;border-radius:4px;flex:none}
+.hw{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px;border-bottom:1px solid var(--line);align-items:start;cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left}
+.hw:last-child{border-bottom:0}
+.box{width:30px;height:30px;border-radius:10px;border:2px solid #c3c9d4;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.hw.ok .box{background:var(--ok);border-color:var(--ok)}
+.box svg{width:18px;height:18px;opacity:0}.hw.ok .box svg{opacity:1}
+.hw .s{font-size:13px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}
+.hw .tx{font-weight:700;font-size:17px;line-height:1.3;margin:2px 0}
+.hw .ru{color:var(--mut);font-size:14px}
+.hw.ok .tx{text-decoration:line-through;color:var(--mut);font-weight:500}
+.hw .tx,.hw .ru{display:block}
+.hw.ok .ru{display:none}
+.tag{font-size:12px;font-weight:800;color:#fff;background:var(--now);border-radius:6px;padding:1px 7px}
+.empty{padding:22px 16px;color:var(--mut);text-align:center}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.days button{font:inherit;border:0;background:var(--card);color:var(--ink);border-radius:14px;padding:8px 2px;min-height:58px;cursor:pointer}
+.days small{display:block;color:var(--mut);font-size:13px}.days b{font-size:17px}
+.days .sel{background:var(--lake);color:#fff}.days .sel small{color:#dbe6ff}
+.days .td b{text-decoration:underline;text-decoration-color:var(--now);text-decoration-thickness:3px;text-underline-offset:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.chips button{font:inherit;font-weight:700;min-width:50px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips .on{background:var(--lake);color:#fff;border-color:var(--lake)}
+.note{color:var(--mut);font-size:13px;margin:8px 6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{font:inherit;font-size:12px;font-weight:700;border:0;background:none;color:var(--mut);padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
+nav svg{width:26px;height:26px}
+nav .on{color:var(--lake)}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--now);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:18px}
+.view{display:none}.view.on{display:block}
+button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top" id="now">Загрузка…</header>
+<main>
+  <section class="view on" id="v-today">
+    <h2 id="tTitle">Сегодня</h2>
+    <div class="card" id="tList"></div>
+    <h3>Ближайшая домашка</h3>
+    <div class="card" id="tHw"></div>
+  </section>
+  <section class="view" id="v-hw">
+    <h2>Домашка</h2>
+    <div id="hwList"></div>
+    <p class="note">Нажмите на задание, чтобы вычеркнуть. Отметки хранятся на этом телефоне.</p>
+  </section>
+  <section class="view" id="v-week">
+    <h2>Неделя</h2>
+    <div class="days" id="days"></div>
+    <div class="card" id="wList"></div>
+    <h3>Какой сегодня день цикла?</h3>
+    <div class="card"><div class="chips" id="chips"></div></div>
+    <p class="note">Цикл из 10 дней: C1, A1, B1, A2, B2, C2, A3, B3, A4, B4. Если школа сдвинула цикл, нажмите правильный день.</p>
+  </section>
+</main>
+<nav>
+  <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Сегодня</button>
+  <button data-v="hw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>Домашка<span class="badge" id="badge"></span></button>
+  <button data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Неделя</button>
+</nav>
+
+<script>
+{
+/* ===== ДАННЫЕ: обновляются каждую неделю ===== */
+const DATA = {
+  updated: '2026-12-04',
+  anchor: {date:'2026-12-03', type:'A2'},
+  holidays: [],
+  homework: [
+    {s:'LANG', text:'Bring your reading book to class', ru:'Каждый день приносить книгу для чтения', every:1},
+    {s:'PALG', text:'Mid Term Study guide #15–30', ru:'Повторение к полугодовому тесту, задания 15–30', due:'2026-12-07'},
+    {s:'PALG', text:'Mid Term Study guide #31–41', ru:'Повторение к полугодовому тесту, задания 31–41', due:'2026-12-08'},
+    {s:'PALG', text:'MAP (NWEA) Testing', ru:'Стандартизированное тестирование MAP', due:'2026-12-08', tag:'Тест'},
+    {s:'PALG', text:'Mid Term Study guide #41–50', ru:'Повторение к полугодовому тесту, задания 41–50', due:'2026-12-10'},
+    {s:'LANG', text:'Outside reading book interview', ru:'Интервью по книге для внеклассного чтения', due:'2026-12-11'},
+    {s:'PALG', text:'Make 3 equations like the study guide to share with the class (AI allowed)', ru:'Составить 3 уравнения по типу study guide, можно с ИИ. Последний день для вопросов', due:'2026-12-14'},
+    {s:'PALG', text:'Mid Term Assessment', ru:'Полугодовой тест по математике', due:'2026-12-15', tag:'Тест'}
+  ]
+};
+
+const C = {
+  ASP:{n:'Academic Support',ru:'Академическая поддержка',room:'17',c:'#7a8392'},
+  SF:{n:'Science Fair',ru:'Научный проект',room:'27-LabB',c:'#d6427a'},
+  PE:{n:'PE',ru:'Физкультура',room:'Gym',c:'#2e9e4a'},
+  PALG:{n:'Pre-Algebra',ru:'Математика',room:'21',c:'#2f6fe0'},
+  LANG:{n:'Language Arts',ru:'Английский и литература',room:'50',c:'#8a4fd8'},
+  ESCI:{n:'Earth Science',ru:'Науки о Земле',room:'26-LabA',c:'#12a39a'},
+  HIST:{n:'History',ru:'История',room:'19',c:'#b0662a'},
+  VID:{n:'Video Production',ru:'Видеопроизводство',room:'MOV Studio',c:'#e0453a'},
+  IMB:{n:'Imagineering',ru:'Инженерия и дизайн',room:'19',c:'#f08a00'},
+  ADV:{n:'Advisory',ru:'Самоподготовка',room:'50',c:'#5b6b85'},
+  NJHS:{n:'NJHS Club',ru:'Клуб NJHS',room:'21',c:'#c08a00'},
+  STR:{n:'Strategy Club',ru:'Клуб «Стратегия»',room:'50',c:'#c08a00'}
+};
+const ORDER=['C1','A1','B1','A2','B2','C2','A3','B3','A4','B4'];
+const D={
+  A1:{b1:'ASP',adv:1,b2:'PALG',b3:'ESCI',b4:'VID'},
+  B1:{b1:['SF','PE'],adv:1,b2:'LANG',b3:'HIST',b4:'IMB'},
+  A2:{b1:'PALG',adv:1,b2:'ESCI',b3:'VID',b4:'ASP'},
+  B2:{b1:'LANG',adv:0,b2:'HIST',lunch:'NJHS',b3:'IMB',b4:'PE'},
+  A3:{b1:'ESCI',adv:1,b2:'VID',b3:'ASP',b4:'PALG'},
+  B3:{b1:'HIST',adv:1,b2:'IMB',b3:['SF','PE'],b4:'LANG'},
+  A4:{b1:'VID',adv:1,b2:'ASP',b3:'PALG',b4:'ESCI'},
+  B4:{b1:'IMB',adv:0,b2:'PE',lunch:'NJHS',b3:'LANG',b4:'HIST'}
+};
+const m=s=>{const[h,mi]=s.split(':').map(Number);return h*60+mi};
+const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const L=(a,b,code)=>({a:m(a),b:m(b),code});
+const P=(a,b,label)=>({a:m(a),b:m(b),pause:true,label});
+function lessons(type){
+  if(!type)return[];
+  if(type[0]==='C')return[L('8:00','8:40','ASP'),L('8:45','9:25','SF'),P('9:25','9:50','Перемена'),L('9:55','10:35','PALG'),L('10:40','11:20','LANG'),P('11:20','11:50','Обед'),L('11:55','12:35','ESCI'),L('12:40','13:20','HIST'),P('13:20','13:40','Перемена'),L('13:45','14:25','VID'),L('14:30','15:15','STR')];
+  const d=D[type],r=[L('8:00','9:25',d.b1)];
+  if(d.adv)r.push(L('9:25','9:55','ADV'),P('9:55','10:05','Перемена'));else r.push(P('9:25','10:05','Перемена'));
+  r.push(L('10:10','11:35',d.b2));
+  r.push(d.lunch?{...L('11:35','12:05',d.lunch),lunch:1}:P('11:35','12:05','Обед'));
+  r.push(L('12:10','13:35',d.b3),P('13:35','13:45','Перемена'),L('13:50','15:15',d.b4));
+  return r;
+}
+
+/* ===== Время во Флориде ===== */
+function ny(){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))p[x.type]=x.value;return{key:`${p.year}-${p.month}-${p.day}`,min:(+p.hour%24)*60+(+p.minute)}}
+const toD=k=>{const[y,mo,d]=k.split('-').map(Number);return new Date(Date.UTC(y,mo-1,d))};
+const addD=(k,n)=>{const d=toD(k);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const isSchool=k=>{const w=toD(k).getUTCDay();return w>0&&w<6&&!DATA.holidays.includes(k)};
+const nextSchool=k=>{let x=addD(k,1);for(let i=0;i<30&&!isSchool(x);i++)x=addD(x,1);return x};
+const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const nice=k=>{const d=toD(k);return`${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`};
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const anchor=()=>{const a=store.get('ty-anchor',null);return a&&a.set>=DATA.updated?a:DATA.anchor};
+function typeFor(k){const a=anchor();if(!a||!isSchool(k))return null;let n=0;
+  if(k>a.date){let x=a.date;while(x<k){x=addD(x,1);if(isSchool(x))n++}}else if(k<a.date){let x=k;while(x<a.date){x=addD(x,1);if(isSchool(x))n--}}
+  return ORDER[((ORDER.indexOf(a.type)+n)%10+10)%10]}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const codes=c=>Array.isArray(c)?c:[c];
+const title=c=>codes(c).map(x=>C[x].n).join(' / ');
+const ru=c=>codes(c).map(x=>C[x].ru).join(' / ');
+const room=c=>codes(c).map(x=>'каб. '+C[x].room).join(' / ');
+const dots=c=>codes(c).map(x=>`<span class="dot" style="background:${C[x].c}"></span>`).join('');
+const mins=n=>n<60?`${n} мин`:`${Math.floor(n/60)} ч ${n%60} мин`;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ===== Шапка «сейчас» ===== */
+function renderNow(){
+  const t=ny(),type=typeFor(t.key),list=lessons(type),el=document.getElementById('now');
+  const hdr=`<div class="hdr"><span><b>Тимур</b> · ${esc(nice(t.key))}</span><span>${fmt(t.min)}${type?' · '+type:''}</span></div>`;
+  const cur=list.find(x=>t.min>=x.a&&t.min<x.b),nx=list.find(x=>!x.pause&&x.a>t.min);
+  const nxH=nx?`<div class="nx">Дальше в ${fmt(nx.a)}: <b>${esc(title(nx.code))}</b>, ${esc(room(nx.code))}</div>`:'';
+  if(!list.length||(!cur&&!nx&&t.min>=list[0].a)){
+    const nk=nextSchool(t.key),nt=typeFor(nk),f=lessons(nt).find(x=>!x.pause);
+    el.innerHTML=hdr+`<div class="lab">${list.length?'Уроки закончились':'Выходной'}</div><h1>${list.length?'До завтра':'Отдыхаем'}</h1><div class="nx">${esc(nice(nk))}${nt?' · день '+nt:''}${f?`<br>Первый урок в ${fmt(f.a)}: <b>${esc(title(f.code))}</b>, ${esc(room(f.code))}`:''}</div>`;return}
+  if(t.min<list[0].a){const f=list[0];el.innerHTML=hdr+`<div class="lab">Первый урок через ${mins(f.a-t.min)}</div><h1>${esc(title(f.code))}</h1><div class="sub">${fmt(f.a)}–${fmt(f.b)} · ${esc(room(f.code))}</div>`;return}
+  if(!cur||cur.pause){el.innerHTML=hdr+`<div class="lab"><span class="pulse"></span>${cur?esc(cur.label):'Перерыв'} · через ${mins(nx.a-t.min)}</div><h1>${esc(title(nx.code))}</h1><div class="sub">${fmt(nx.a)}–${fmt(nx.b)} · ${esc(room(nx.code))}</div>`;return}
+  const pct=Math.round((t.min-cur.a)/(cur.b-cur.a)*100);
+  el.innerHTML=hdr+`<div class="lab"><span class="pulse"></span>Сейчас</div><h1>${esc(title(cur.code))}</h1><div class="sub">${fmt(cur.a)}–${fmt(cur.b)} · ${esc(room(cur.code))}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="left"><span>Осталось</span><b>${mins(cur.b-t.min)}</b></div>${nxH}`;
+}
+
+/* ===== Список уроков ===== */
+function dayHtml(k){
+  const ty=typeFor(k),list=lessons(ty),t=ny();
+  if(!list.length)return`<div class="empty">${isSchool(k)?'Выберите день цикла ниже':'В этот день уроков нет'}</div>`;
+  return list.map(x=>{const st=k===t.key?(t.min>=x.b?' done':t.min>=x.a?' cur':''):(k<t.key?' done':'');
+    if(x.pause)return`<div class="row pause${st}"><div class="t">${fmt(x.a)}</div><div class="n">${esc(x.label)}</div></div>`;
+    return`<div class="row${st}"><div class="t">${fmt(x.a)}</div><div><div class="n">${dots(x.code)}${esc(title(x.code))}</div><div class="d">${esc(ru(x.code))} · ${esc(room(x.code))} · до ${fmt(x.b)}</div></div></div>`}).join('');
+}
+function renderToday(){
+  const t=ny();let k=t.key;const list=lessons(typeFor(k));
+  if(!list.length||t.min>=list[list.length-1].b)k=nextSchool(k);
+  document.getElementById('tTitle').textContent=k===t.key?'Сегодня':nice(k);
+  document.getElementById('tList').innerHTML=dayHtml(k);
+}
+
+/* ===== Домашка ===== */
+const hid=h=>`${h.s}|${h.due||'every'}|${h.text}`;
+let done=store.get('ty-done',{});
+function hwItem(h){const ok=!!done[hid(h)],c=C[h.s]||{n:h.s,c:'#888'};
+  return`<button class="hw${ok?' ok':''}" data-id="${esc(hid(h))}"><span class="box">${CHECK}</span><span><span class="s"><span class="dot" style="background:${c.c}"></span>${esc(c.n)}${h.tag?` <span class="tag">${esc(h.tag)}</span>`:''}</span><span class="tx">${esc(h.text)}</span>${h.ru?`<span class="ru">${esc(h.ru)}</span>`:''}</span></button>`}
+function current(){const t=ny().key;return DATA.homework.filter(h=>h.every||h.due>=t)}
+function renderHw(){
+  const items=current(),open=items.filter(h=>!done[hid(h)]),closed=items.filter(h=>done[hid(h)]);
+  const b=document.getElementById('badge');b.textContent=open.length;b.style.display=open.length?'':'none';
+  const groups={};for(const h of open){const g=h.every?'Каждый день':nice(h.due);(groups[g]=groups[g]||[]).push(h)}
+  const keys=Object.keys(groups).sort((a,b)=>a==='Каждый день'?-1:b==='Каждый день'?1:0);
+  let html=keys.map(g=>`<h3>${esc(g)}</h3><div class="card">${groups[g].map(hwItem).join('')}</div>`).join('');
+  if(!open.length)html=`<div class="card"><div class="empty">Всё сделано! 🎉</div></div>`;
+  if(closed.length)html+=`<h3>Сделано · ${closed.length}</h3><div class="card">${closed.map(hwItem).join('')}</div>`;
+  document.getElementById('hwList').innerHTML=html;
+  const soon=open.filter(h=>!h.every).slice(0,3);
+  document.getElementById('tHw').innerHTML=soon.length?soon.map(h=>hwItem(h).replace('</span></button>',`<span class="ru" style="display:block;color:var(--now);font-weight:700">${h.tag?'':'Сдать: '}${esc(nice(h.due))}</span></span></button>`)).join(''):`<div class="empty">Всё сделано!</div>`;
+}
+
+/* ===== Неделя ===== */
+let sel=null;
+function renderWeek(){
+  const t=ny().key,w=toD(t).getUTCDay(),mon=addD(t,w===0?1:w===6?2:1-w),ks=[0,1,2,3,4].map(i=>addD(mon,i));
+  if(!sel||!ks.includes(sel))sel=ks.includes(t)?t:ks[0];
+  document.getElementById('days').innerHTML=ks.map(k=>{const d=toD(k);return`<button data-k="${k}" class="${k===sel?'sel':''}${k===t?' td':''}"><small>${WD[d.getUTCDay()]} ${d.getUTCDate()}</small><b>${typeFor(k)||'—'}</b></button>`}).join('');
+  document.getElementById('wList').innerHTML=dayHtml(sel);
+  const cur=typeFor(isSchool(t)?t:nextSchool(t));
+  document.getElementById('chips').innerHTML=ORDER.map(o=>`<button data-t="${o}" class="${o===cur?'on':''}">${o}</button>`).join('');
+}
+
+function all(){renderNow();renderToday();renderHw();renderWeek()}
+
+/* ===== Нажатия ===== */
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('ty-view',v);window.scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+document.body.addEventListener('click',e=>{
+  const h=e.target.closest('.hw');
+  if(h){const id=h.dataset.id;if(done[id])delete done[id];else done[id]=1;store.set('ty-done',done);h.classList.toggle('ok');if(navigator.vibrate)navigator.vibrate(10);setTimeout(renderHw,350);return}
+  const d=e.target.closest('[data-k]');if(d){sel=d.dataset.k;renderWeek();return}
+  const c=e.target.closest('[data-t]');if(c){let k=ny().key;if(!isSchool(k))k=nextSchool(k);store.set('ty-anchor',{date:k,type:c.dataset.t,set:ny().key});all()}
+});
+all();
+show(store.get('ty-view','today'));
+setInterval(()=>{renderNow();renderToday()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()});
+}
+</script>
+</body>
+</html>
