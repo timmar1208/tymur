@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "anchor": {
   "date": "2026-12-03",
   "type": "A2"
@@ -11,6 +11,18 @@
    "text": "Bring your reading book to class",
    "ru": "Каждый день приносить книгу для чтения",
    "every": 1
+  },
+  {
+   "s": "ESCI",
+   "text": "Complete any missing assignments",
+   "ru": "Доделать все пропущенные задания",
+   "due": "2026-12-11"
+  },
+  {
+   "s": "HIST",
+   "text": "Read about Amnesty Week (Classroom Stream + PowerPoint)",
+   "ru": "Прочитать про Amnesty Week в Google Classroom: неделя, когда можно сдать долги (7–11 дек)",
+   "due": "2026-12-11"
   },
   {
    "s": "PALG",
@@ -32,10 +44,28 @@
    "tag": "Тест"
   },
   {
+   "s": "HIST",
+   "text": "Quia Topic 4, Lesson 2 Reading Check — secret word: billetes",
+   "ru": "Прочитать Lesson 2 и пройти Reading Check на Quia. Секретное слово: billetes",
+   "due": "2026-12-09"
+  },
+  {
+   "s": "IMB",
+   "text": "Final Project & Presentation",
+   "ru": "Финальный проект и презентация",
+   "due": "2026-12-09"
+  },
+  {
    "s": "PALG",
    "text": "Mid Term Study guide #41–50",
    "ru": "Повторение к полугодовому тесту, задания 41–50",
    "due": "2026-12-10"
+  },
+  {
+   "s": "HIST",
+   "text": "Read Savvas Topic 4, Lesson 3 + Quia Reading Check — secret word: pescado",
+   "ru": "Прочитать Savvas Topic 4, Lesson 3 и пройти Reading Check на Quia. Секретное слово: pescado",
+   "due": "2026-12-11"
   },
   {
    "s": "LANG",
