@@ -2,55 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pre-Algebra midterm quiz</title>
-<meta name="claude:search" content="A practice quiz for a Pre-Algebra midterm: multi-step equations, number of solutions, slope, slope-intercept form, standard form and graphing inequalities. Pick an answer and it marks it right or wrong at once with a step-by-step explanation in Russian and a small graph. Looks like graph paper with highlighter marks, like a teacher's checked worksheet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f6f8fc">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a friendly tutor at the desk, short and clear
-   IDEA: the checked study guide itself: graph paper, yellow highlighter ticks, red pencil
-   PICTURE: the question card with its graph, marked as soon as you answer
-   COLOUR and TYPE: blue ink on graph paper, highlighter yellow, pencil red; Figtree + Kalam marks
-   LAYOUT: one column, progress dots on top, one card at a time, explanation unfolds below */
-:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0e1526);--grid:light-dark(#dbe4f3,#1b2742);--ink:light-dark(#12203d,#e7edfa);--mut:light-dark(#5a6987,#9aa8c4);--card:light-dark(#fff,#15203a);--edge:light-dark(#cfd9ea,#26355a);--blue:light-dark(#2148c0,#8fb0ff);--hl:#e6ff2e;--red:light-dark(#d3362b,#ff7a6e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: the checked study guide itself: graph paper, yellow highlighter, red pencil
+   COLOUR and TYPE: blue ink on light graph paper, highlighter yellow, pencil red; plain Figtree only (no script fonts)
+   LAYOUT: one column, progress squares on top, one card at a time, explanation unfolds below */
+:root{color-scheme:light;--bg:#f6f8fc;--grid:#dbe4f3;--ink:#12203d;--mut:#5a6987;--card:#fff;--edge:#cfd9ea;--blue:#2148c0;--hl:#e6ff2e;--red:#d3362b;--half:#d97706;--green:#2f9e44}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+body{margin:0;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 60px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .sub{color:var(--mut);margin:0 0 18px}
-.hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:#12203d;padding:0 4px}
-.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);background:var(--card);color:var(--mut);font:600 12px Figtree;cursor:pointer;padding:0}
+.hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);padding:0 4px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 16px}
+.dots button{width:28px;height:28px;border-radius:8px;border:2px solid var(--edge);background:var(--card);color:var(--mut);font:600 12px Figtree;cursor:pointer;padding:0}
 .dots button.on{border-color:var(--blue);color:var(--blue)}
-.dots button.ok{background:var(--hl);border-color:var(--hl);color:#12203d}
+.dots button.ok{background:var(--hl);border-color:var(--hl);color:var(--ink)}
+.dots button.half{background:#ffd8a8;border-color:var(--half);color:var(--ink)}
 .dots button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.dots button.on.ok,.dots button.on.bad,.dots button.on.half{outline:2px solid var(--blue);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:-6px 0 16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .card{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 30px -18px rgba(18,32,61,.35)}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.kind{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;background:#e8eefc;color:var(--blue)}
 .q{font-size:clamp(21px,4.4vw,27px);font-weight:800;line-height:1.3;margin:0 0 6px}
 .ask{color:var(--mut);margin:0 0 14px}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 2px}
+.nw{white-space:nowrap}
 .fr b{font-weight:inherit;padding:0 2px}.fr b:first-child{border-bottom:1.5px solid currentColor}
 .g{display:block;width:100%;max-width:260px;margin:8px auto 14px}
+.pg{max-width:360px;touch-action:manipulation;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.pg.done{cursor:default}
+.gstat{text-align:center;color:var(--mut);font-size:15px;margin:-6px 0 10px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border:2px solid var(--edge);border-radius:14px;background:transparent;color:inherit;font:600 18px Figtree;text-align:left;cursor:pointer;width:100%}
 .opt:hover:not(:disabled){border-color:var(--blue)}
-.opt:focus-visible,.btn:focus-visible,.dots button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt:focus-visible,.btn:focus-visible,.dots button:focus-visible,.kp button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--edge);display:grid;place-items:center;font-size:13px;color:var(--mut)}
-.opt.right{background:var(--hl);border-color:var(--hl);color:#12203d}.opt.right .k{border-color:#12203d55;color:#12203d}
+.opt.right{background:var(--hl);border-color:var(--hl)}.opt.right .k{border-color:#12203d55;color:var(--ink)}
 .opt.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
 .opt:disabled{cursor:default}
-.mark{font:700 30px Kalam,cursive;margin:16px 0 4px;transform:rotate(-2deg);transform-origin:left}
-.mark.ok{color:light-dark(#4c7a00,var(--hl))}.mark.bad{color:var(--red)}
+.inrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vr{font-weight:800;font-size:22px}
+.inp{flex:1 1 180px;min-height:54px;font:600 22px Figtree;color:var(--ink);padding:8px 14px;border:2px solid var(--edge);border-radius:14px;background:#fff;outline:none}
+.inp:focus{border-color:var(--blue)}
+.inp.ok{border-color:#9bbf00;background:#fbffe0}.inp.half{border-color:var(--half);background:#fff6ea}.inp.bad{border-color:var(--red);background:#fff3f1}
+.kp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.kp button{min-width:46px;min-height:42px;border-radius:10px;border:1.5px solid var(--edge);background:var(--card);font:700 18px Figtree;color:var(--ink);cursor:pointer}
+.pv{min-height:30px;margin:10px 2px 0;font-size:22px;font-weight:700;color:var(--blue)}
+.hint{color:var(--mut);font-size:14px;margin:6px 2px 0}
+.mark{font:800 26px Figtree;margin:16px 0 4px}
+.mark.ok{color:#4c7a00}.mark.half{color:var(--half)}.mark.bad{color:var(--red)}
+.why{margin:4px 0 8px;font-weight:600}
+.ans{margin:4px 0 8px;font-size:19px}
 .ex{border-top:1.5px dashed var(--edge);margin-top:8px;padding-top:12px;animation:in .35s ease}
 .ex ol{margin:0;padding-left:22px}.ex li{margin:4px 0}
-.you{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--red);background:light-dark(#fff3f1,#2a1a22);border-radius:0 10px 10px 0;font-size:16px}
-.rule{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--hl);background:light-dark(#fbffe0,#1f2a20);border-radius:0 10px 10px 0;font-size:16px}
+.you{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--red);background:#fff3f1;border-radius:0 10px 10px 0;font-size:16px}
+.rule{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--hl);background:#fbffe0;border-radius:0 10px 10px 0;font-size:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:light-dark(#fff,#0e1526);font:800 17px Figtree;cursor:pointer}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:800 17px Figtree;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
 .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
-.score{font:700 clamp(56px,14vw,96px)/1 Kalam,cursive;margin:6px 0}
+.score{font:800 clamp(52px,13vw,88px)/1 Figtree;margin:6px 0}
 .list{margin:10px 0 0;padding-left:20px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.ex{animation:none}}
@@ -59,13 +77,14 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:80
 <body>
 <div class="wrap">
   <h1>Pre-Algebra midterm: <span class="hl">practice</span></h1>
-  <p class="sub">Test on December 15. <span id="cnt"></span> questions from your study guide, the midterm review and your old quizzes. Pick an answer and the quiz tells you right away if it's correct and shows the steps. If you got one wrong before, it shows where. Keys 1–4 work too.</p>
+  <p class="sub">Test on December 15. <span id="cnt"></span> questions from your study guide, the midterm review and your old quizzes. Some you pick, some you <b>type</b>, and some you <b>graph</b> on the grid. Every answer is checked right away, with the steps. Like on the test, a fraction that is not reduced gets half a point.</p>
+  <div class="legend"><span><i style="background:#e6ff2e"></i>right</span><span><i style="background:#ffd8a8;border:1.5px solid #d97706"></i>half a point</span><span><i style="background:#d3362b"></i>wrong</span></div>
   <div class="dots" id="dots"></div>
   <div class="card" id="card"></div>
 </div>
 <script>
 {
-const F=s=>s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="fr"><b>$1</b><b>$2</b></span>');
+const F=s=>s.replace(/(−?)\[([^|\]]+)\|([^\]]+)\]/g,'<span class="nw">$1<span class="fr"><b>$2</b><b>$3</b></span></span>');
 const SOL=['No solution','One solution','Infinitely many solutions'];
 const Q=[
 {t:'Integers',q:'(−6) + 24',ask:'Evaluate.',a:['18','−30','30','−18'],
@@ -73,20 +92,35 @@ const Q=[
  y:'On review #3 you wrote −30. That happens when you add the absolute values and keep the minus, but that rule is only for same signs.'},
 {t:'Integers',q:'−8 − (−2)',ask:'Evaluate.',a:['−6','−10','6','10'],
  s:['Keep, Change, Change: −8 + (+2)','Different signs: 8 − 2 = 6, keep the sign of −8 → <b>−6</b>']},
-{t:'Rational numbers',q:'(−[5|8]) ÷ ([15|16])',ask:'Evaluate and simplify.',a:['−[2|3]','−[75|128]','[2|3]','−[3|2]'],
+{t:'Rational numbers',k:'n',v:'-2/3',q:'(−[5|8]) ÷ ([15|16])',ask:'Evaluate and simplify.',a:['−[2|3]','−[75|128]','[2|3]','−[3|2]'],
  s:['Dividing by a fraction = multiplying by its reciprocal: −[5|8] · [16|15]','Cross-simplify: 5 and 15 → 1 and 3; 16 and 8 → 2 and 1','−[1·2|1·3] = <b>−[2|3]</b> (different signs → negative)']},
+{t:'Rational numbers',q:'−4.5 + (−[3|4]) − (−1.25)',ask:'Evaluate.',k:'n',v:'-4',
+ s:['Turn the fraction into a decimal: [3|4] = 0.75','Keep, Change, Change: −4.5 + (−0.75) + 1.25','−4.5 − 0.75 = −5.25','−5.25 + 1.25 = <b>−4</b>'],r:'You got this one right on review #1.'},
+{t:'Fractions',q:'[2|3] + [1|6]',ask:'Add and simplify.',k:'n',v:'5/6',
+ s:['Common denominator 6: [2|3] = [4|6]','[4|6] + [1|6] = <b>[5|6]</b>','Add the tops only. The bottom stays 6']},
+{t:'Fractions',q:'−[3|4] + [5|6]',ask:'Add and simplify.',k:'n',v:'1/12',
+ s:['Common denominator 12: −[3|4] = −[9|12] and [5|6] = [10|12]','−[9|12] + [10|12]: different signs, so 10 − 9 = 1','Keep the sign of the bigger one (+) → <b>[1|12]</b>']},
+{t:'Fractions',q:'[7|10] − (−[2|5])',ask:'Subtract and simplify.',k:'n',v:'11/10',
+ s:['Keep, Change, Change: [7|10] + [2|5]','[2|5] = [4|10] → [7|10] + [4|10] = <b>[11|10]</b>','[11|10], 1[1|10] and 1.1 are all the same, any of them is fine']},
+{t:'Fractions',q:'(−[3|4]) · [8|9]',ask:'Multiply and simplify.',k:'n',v:'-2/3',
+ s:['Multiply tops and bottoms: −[3·8|4·9] = −[24|36]','Reduce: divide top and bottom by 12 → <b>−[2|3]</b>','Faster: cross-simplify first. 3 and 9 → 1 and 3; 8 and 4 → 2 and 1'],
+ r:'Your teacher takes half a point off when a fraction is not reduced. Always check: can the top and the bottom be divided by the same number?'},
+{t:'Fractions',q:'[5|12] ÷ (−[10|9])',ask:'Divide and simplify.',k:'n',v:'-3/8',
+ s:['Flip the second fraction and multiply: [5|12] · (−[9|10])','Cross-simplify: 5 and 10 → 1 and 2; 9 and 12 → 3 and 4','−[1·3|4·2] = <b>−[3|8]</b>']},
 {t:'Roots',q:'√121',ask:'Evaluate.',a:['11','12','60.5','±11'],
  s:['Which number squared gives 121? 11 · 11 = 121 → <b>11</b>','Check the neighbor: 12 · 12 = 144, too big','The √ sign means the positive (principal) root only'],
  y:'On review #19 you wrote 12. Learn the squares up to 15: 121, 144, 169, 196, 225.'},
 {t:'Roots',q:'∛(−8)',ask:'Evaluate.',a:['−2','2','±2','No answer'],
  s:['Which number multiplied by itself 3 times gives −8?','(−2)·(−2)·(−2) = 4·(−2) = −8 → <b>−2</b>','A cube root of a negative number exists, and it is negative'],
  y:'On review #20 you wrote 2. But 2·2·2 = +8, not −8.'},
-{t:'Roots',q:'x² = 100',ask:'Solve.',a:['x = ±10','x = 10','x = 50','x = ±50'],
+{t:'Roots',k:'pm',vr:'x',v:'10',q:'x² = 100',ask:'Solve.',a:['x = ±10','x = 10','x = 50','x = ±50'],
  s:['x² = p → x = ±√p (two solutions)','10² = 100 and (−10)² = 100 → <b>x = ±10</b>'],
  y:'On review #21 you wrote only 10, but (−10)² is also 100. On #22 you used ± correctly, so do the same here.'},
-{t:'Roots',q:'x³ = −27',ask:'Solve.',a:['x = −3','x = ±3','x = ±∛(−27)','x = 3'],
+{t:'Roots',k:'n',vr:'x',v:'-3',q:'x³ = −27',ask:'Solve.',a:['x = −3','x = ±3','x = ±∛(−27)','x = 3'],
  s:['x³ = p → x = ∛p (one solution, no ±)','(−3)³ = −27 → <b>x = −3</b>'],
  y:'On review #24 you used ±. You need ± only for squares (x²), not for cubes (x³).',r:'x² → ±√. x³ → one ∛, and the sign stays.'},
+{t:'Roots',q:'y³ = 125',ask:'Solve.',k:'n',vr:'y',v:'5',
+ s:['Cube root: 5 · 5 · 5 = 125 → <b>y = 5</b>','A cube has one answer, no ±']},
 {t:'Roots',q:'√65 ☐ 8',ask:'Which sign makes it true?',a:['&gt;','≥','&lt;','='],
  s:['8 = √64','65 is greater than 64 → √65 is greater than √64 → <b>√65 &gt; 8</b>','≥ means “greater than <i>or equal to</i>”. They are not equal here, so use just &gt;'],
  y:'On review #18 you wrote ≥. The direction is right, but you need the strict sign &gt;.'},
@@ -98,7 +132,7 @@ const Q=[
  s:['Multiplying with the same base → <b>add</b> the exponents: 5 + 2 = 7','4<sup>7</sup> (the base 4 stays the same)'],r:'Multiply → add. Divide → subtract. Power of a power → multiply.'},
 {t:'Exponents',q:'[a<sup>−3</sup>|b<sup>−2</sup>] when a = 5, b = 6',ask:'Evaluate.',a:['[36|125]','[125|36]','[25|216]','−[36|125]'],
  s:['A negative exponent moves the number across the fraction bar: [a<sup>−3</sup>|b<sup>−2</sup>] = [b²|a³]','= [6²|5³] = <b>[36|125]</b>','A negative exponent does NOT make the number negative!']},
-{t:'Exponents',q:'7<sup>−2</sup> · (−3)<sup>2</sup>',ask:'Simplify.',a:['[9|49]','−[9|49]','−[6|14]','[49|9]'],
+{t:'Exponents',k:'n',v:'9/49',q:'7<sup>−2</sup> · (−3)<sup>2</sup>',ask:'Simplify.',a:['[9|49]','−[9|49]','−[6|14]','[49|9]'],
  s:['7<sup>−2</sup> = [1|7²] = [1|49]','(−3)² = (−3)·(−3) = +9','[1|49] · 9 = <b>[9|49]</b>']},
 {t:'Distributive property',q:'40 = 4(x − 2) + 2x',a:['x = 8','x = 24','x = 6','x = 7'],
  s:['Distribute: 4·x = 4x, 4·(−2) = −8 → 40 = 4x − 8 + 2x','Combine like terms: 4x + 2x = <b>6x</b> → 40 = 6x − 8','Add 8 to both sides: 48 = 6x','Divide by 6: <b>x = 8</b>','Check: 4(8 − 2) + 2·8 = 24 + 16 = 40 ✓'],
@@ -106,10 +140,10 @@ const Q=[
 {t:'Distributive property',q:'−3(4r − 8) = −36',a:['r = 5','r = 1','r = −5','r = −1'],
  s:['Distribute: −3·4r = −12r, −3·(−8) = <b>+24</b> → −12r + 24 = −36','Subtract 24: −36 − 24 = <b>−60</b> → −12r = −60','Divide by −12: negative ÷ negative = positive → <b>r = 5</b>','Check: −3(20 − 8) = −3·12 = −36 ✓'],
  y:'You got 12r = 12. The mistake is in −36 − 24: that is −60, not −12.'},
-{t:'Fractions',q:'[4|7]x + [5|14]x = 39',a:['x = 42','x = [13|546]','x = 36','x = 3'],
+{t:'Fractions',k:'n',vr:'x',v:'42',q:'[4|7]x + [5|14]x = 39',a:['x = 42','x = [13|546]','x = 36','x = 3'],
  s:['Common denominator 14: [4|7] = [8|14] → [8|14]x + [5|14]x = [13|14]x','So [13|14]x = 39','To get rid of the fraction, multiply by its <b>reciprocal</b> [14|13]: x = 39 · [14|13]','39 ÷ 13 = 3, and 3 · 14 = <b>42</b>'],
  y:'You got [13|546]: you multiplied by [1|39]. You need to divide 39 by the fraction, which means multiplying 39 by [14|13].'},
-{t:'Variables on both sides',q:'4j + 3 = 12 − 32j',a:['j = [1|4]','j = 4','j = [9|28]','j = −[1|4]'],
+{t:'Variables on both sides',k:'n',vr:'j',v:'1/4',q:'4j + 3 = 12 − 32j',a:['j = [1|4]','j = 4','j = [9|28]','j = −[1|4]'],
  s:['Get j on the left: add 32j to both sides → 36j + 3 = 12','Subtract 3: 36j = 9','Divide by 36: j = [9|36] = <b>[1|4]</b>','Check: 4·[1|4] + 3 = 4 and 12 − 32·[1|4] = 12 − 8 = 4 ✓'],
  y:'You wrote 15 − 28j: you combined numbers with j terms. Numbers and variables are different things, so they can’t be added together.'},
 {t:'Variables on both sides',q:'3 + 6d = 3d − 15',a:['d = −6','d = −4','d = 6','d = 2'],
@@ -121,21 +155,35 @@ const Q=[
 {t:'Fractions',q:'[1|3](x + 6) = [1|2](x − 3)',a:['x = 21','x = −21','x = 3','x = 15'],
  s:['Multiply both sides by 6 to clear the fractions: 2(x + 6) = 3(x − 3)','Distribute: 2x + 12 = 3x − 9','Subtract 2x: 12 = x − 9','Add 9: <b>x = 21</b>'],
  r:'You got this one right. “Multiply everything by the common denominator” works for any equation with fractions.'},
-{t:'Fractions',q:'[2|5](x + 10) = [1|2](x − 4)',a:['x = 60','x = 20','x = −20','x = 6'],
+{t:'Fractions',k:'n',vr:'x',v:'60',q:'[2|5](x + 10) = [1|2](x − 4)',a:['x = 60','x = 20','x = −20','x = 6'],
  s:['Multiply both sides by 10: 4(x + 10) = 5(x − 4)','4x + 40 = 5x − 20','Subtract 4x: 40 = x − 20','Add 20: <b>x = 60</b>','Check: [2|5]·70 = 28 and [1|2]·56 = 28 ✓'],
  y:'On your worksheet (#14 and #16) you got x = 20. Your first steps were right: −[1|10]x = −6. Then x = −6 ÷ (−[1|10]) = −6 · (−10) = 60.'},
-{t:'Fractions',q:'[5|6]x − 3 = [1|3]x + 1',a:['x = 8','x = [3|28]','x = 2','x = 12'],
+{t:'Fractions',k:'n',vr:'x',v:'8',q:'[5|6]x − 3 = [1|3]x + 1',a:['x = 8','x = [3|28]','x = 2','x = 12'],
  s:['Subtract [1|3]x = [2|6]x: [3|6]x − 3 = 1, which is [1|2]x − 3 = 1','Add 3: [1|2]x = 4','Multiply by 2: <b>x = 8</b>'],
  y:'On your worksheet (#12) you got lost. [3|6] = [1|2], and if [1|2]x = 4, then x = 4 · 2 = 8.'},
 {t:'Fractions',q:'[5|8]x + 4 = [3|8]x + 12',a:['x = 32','x = 2','x = 8','x = 16'],
  s:['Subtract [3|8]x: [2|8]x + 4 = 12','Subtract 4: [2|8]x = 8, which is [1|4]x = 8','Multiply by 4: <b>x = 32</b>']},
+{t:'Fractions',q:'[5|3]x + [1|3]x = 13[1|3] + [8|3]x',k:'n',vr:'x',v:'-20',
+ s:['Left side: [5|3]x + [1|3]x = [6|3]x = 2x','Mixed number to a fraction: 13[1|3] = [40|3]','Subtract [8|3]x: [6|3]x − [8|3]x = −[2|3]x → −[2|3]x = [40|3]','Multiply by the reciprocal −[3|2]: x = [40|3] · (−[3|2]) = <b>−20</b>'],r:'You got this one right on the study guide.'},
+{t:'Fractions',q:'[1|2]x + 4 = [3|4]x + 1',k:'n',vr:'x',v:'12',
+ s:['Subtract [1|2]x = [2|4]x from both sides: 4 = [1|4]x + 1','Subtract 1: 3 = [1|4]x','Multiply by 4: <b>x = 12</b>']},
+{t:'Fractions',q:'[2|3]x + 5 = [1|6]x + 11',k:'n',vr:'x',v:'12',
+ s:['Subtract [1|6]x. [2|3] = [4|6], so [4|6]x − [1|6]x = [3|6]x = [1|2]x','[1|2]x + 5 = 11 → [1|2]x = 6','Multiply by 2: <b>x = 12</b>']},
+{t:'Fractions',q:'[5|4]k − 2 = [3|2]k + 1',k:'n',vr:'k',v:'-12',
+ s:['Subtract [3|2]k = [6|4]k: −[1|4]k − 2 = 1','Add 2: −[1|4]k = 3','Multiply by −4: <b>k = −12</b>']},
 {t:'Fractions',q:'[m|3] + 4 = 1',a:['m = −9','m = 9','m = −1','m = 15'],
  s:['Subtract 4: [m|3] = −3','Multiply by 3: <b>m = −9</b>']},
 {t:'Combine like terms',q:'6 + 3b − 11b = 22',a:['b = −2','b = 2','b = −[28|8]','b = 4'],
  s:['Combine like terms: 3b − 11b = −8b → 6 − 8b = 22','Subtract 6: −8b = 16','Divide by −8: <b>b = −2</b>']},
+{t:'Combine like terms',q:'9x − 4 − 2x = 17',k:'n',vr:'x',v:'3',
+ s:['Combine: 9x − 2x = 7x → 7x − 4 = 17','Add 4: 7x = 21','Divide by 7: <b>x = 3</b>']},
+{t:'Variables on both sides',q:'10p + 2 = 7p − 10',k:'n',vr:'p',v:'-4',
+ s:['Subtract 7p: 3p + 2 = −10','Subtract 2: 3p = −12','Divide by 3: <b>p = −4</b>']},
+{t:'Distributive property',q:'5(k − 2) + 8 = 13',k:'n',vr:'k',v:'3',
+ s:['Distribute: 5k − 10 + 8 = 13 → 5k − 2 = 13','Add 2: 5k = 15','Divide by 5: <b>k = 3</b>']},
 {t:'Distributive property',q:'2(w + 3) = 5w − 3',a:['w = 3','w = 1','w = −3','w = [9|7]'],
  s:['Distribute: 2w + 6 = 5w − 3','Subtract 2w: 6 = 3w − 3','Add 3: 9 = 3w → <b>w = 3</b>']},
-{t:'Distributive property',q:'2(x − 3) + 3 = 6x − 5',a:['x = [1|2]','x = 2','x = −[1|2]','x = 1'],
+{t:'Distributive property',k:'n',vr:'x',v:'1/2',q:'2(x − 3) + 3 = 6x − 5',a:['x = [1|2]','x = 2','x = −[1|2]','x = 1'],
  s:['Distribute: 2x − 6 + 3 = 6x − 5 → 2x − 3 = 6x − 5','Subtract 2x: −3 = 4x − 5','Add 5: 2 = 4x → x = [2|4] = <b>[1|2]</b>']},
 {t:'Number of solutions',q:'7x + 3x − 8 = 2(5x − 4)',a:[SOL[2],SOL[0],SOL[1]],
  s:['Left side: 7x + 3x − 8 = 10x − 8','Right side: 2(5x − 4) = 10x − 8','Both sides are <b>the same</b>. Subtract 10x: −8 = −8, always true','So any x works → infinitely many solutions'],
@@ -162,25 +210,29 @@ const Q=[
  y:'On quiz 2.3 (#10) you got to −9x = 5 and wrote no solution. But x is still there, so there is one solution: x = −[5|9]. A fraction is a normal answer.'},
 {t:'Number of solutions',q:'10z − 7 = 5(2z − 1) − 2',a:[SOL[2],SOL[0],SOL[1]],
  s:['Distribute on the right: 10z − 5 − 2 = 10z − 7','Both sides are the same → −7 = −7 → infinitely many']},
-{t:'Inequalities',q:'[p|−2] + 5 &gt; 13',ask:'Solve the inequality.',a:['p &lt; −16','p &gt; −16','p &gt; 16','p &lt; 16'],
+{t:'Inequalities',k:'ie',vr:'p',v:'<,-16',q:'[p|−2] + 5 &gt; 13',ask:'Solve the inequality.',a:['p &lt; −16','p &gt; −16','p &gt; 16','p &lt; 16'],
  s:['Subtract 5: [p|−2] &gt; 8','Multiply by −2. When you multiply or divide by a <b>negative</b>, flip the sign: p &lt; −16'],
  y:'On quiz 2.1b (#7) you wrote p &gt; −16: you didn’t flip the sign.',r:'Multiply or divide by a negative → flip the inequality sign. Adding and subtracting never flip it.'},
-{t:'Inequalities',q:'−5n − 16 &gt; 4',ask:'Solve the inequality.',a:['n &lt; −4','n &gt; −4','n &lt; 4','n &gt; 4'],
+{t:'Inequalities',k:'ie',vr:'n',v:'<,-4',q:'−5n − 16 &gt; 4',ask:'Solve the inequality.',a:['n &lt; −4','n &gt; −4','n &lt; 4','n &gt; 4'],
  s:['Add 16: −5n &gt; 20','Divide by −5 and flip the sign: <b>n &lt; −4</b>','On a number line: open circle at −4, arrow to the left'],
  y:'On quiz 2.1b (#9) you wrote n &gt; −4 and drew the arrow to the right.'},
 {t:'Inequalities',q:'15 − 4k &lt; 31',ask:'Solve the inequality.',a:['k &gt; −4','k &lt; 11.5','k &lt; −4','k &gt; 4'],
  s:['<b>Subtract</b> 15 from both sides: −4k &lt; 16','Divide by −4 and flip the sign: <b>k &gt; −4</b>'],
  y:'On quiz 2.1b (#6) you added 15 instead of subtracting. The 15 is positive, so you remove it by subtracting.'},
-{t:'Inequalities',q:'Car rental: $45 plus $0.20 per mile. Budget: at most $100.',ask:'What is the maximum number of miles (m)?',a:['m ≤ 275','m ≤ 2.75','m &lt; 275','m ≤ 500'],
+{t:'Inequalities',k:'ie',vr:'m',v:'<=,275',q:'Car rental: $45 plus $0.20 per mile. Budget: at most $100.',ask:'What is the maximum number of miles (m)?',a:['m ≤ 275','m ≤ 2.75','m &lt; 275','m ≤ 500'],
  s:['“At most” means no more than → ≤: 45 + 0.20m ≤ 100','Subtract 45: 0.20m ≤ 55','Divide: 55 ÷ 0.20 = 550 ÷ 2 = 275 → <b>m ≤ 275</b>','Check: 0.20 · 275 = 55, plus 45 = 100 ✓'],
  y:'On quiz 2.1b (#10) you got 2.75: the decimal point was in the wrong spot. To divide by 0.20, move the decimal point in both numbers: 550 ÷ 2.'},
-{t:'Slope from two points',q:'(0, 10) and (24, 6)',ask:'Find the slope.',a:['−[1|6]','[1|6]','−6','6'],
+{t:'Slope from two points',k:'n',v:'-1/6',q:'(0, 10) and (24, 6)',ask:'Find the slope.',a:['−[1|6]','[1|6]','−6','6'],
  s:['m = [y₂ − y₁|x₂ − x₁] = [6 − 10|24 − 0]','= [−4|24] = <b>−[1|6]</b>','Sanity check: y went down from 10 to 6, so the line goes down → negative slope'],
  y:'You wrote [1|6]: the numbers are right, but you lost the minus sign.'},
-{t:'Slope from two points',q:'(1, 8) and (4, 2)',ask:'Find the slope.',a:['−2','2','−[1|2]','[1|2]'],
+{t:'Slope from two points',k:'n',v:'-2',q:'(1, 8) and (4, 2)',ask:'Find the slope.',a:['−2','2','−[1|2]','[1|2]'],
  s:['m = [2 − 8|4 − 1] = [−6|3]','= <b>−2</b>','The change in y always goes on top, the change in x on the bottom. Mix them up and you get −[1|2]']},
 {t:'Slope from two points',q:'(2, 1) and (4, 5)',ask:'Find the slope.',a:['2','[1|2]','3','−2'],
  s:['m = [5 − 1|4 − 2] = [4|2] = <b>2</b>']},
+{t:'Slope from two points',q:'(0, 6) and (20, 14)',ask:'Find the slope.',k:'n',v:'2/5',
+ s:['m = [14 − 6|20 − 0] = [8|20]','Reduce: divide top and bottom by 4 → <b>[2|5]</b>'],y:'You got [2|5] on the study guide. If you leave it as [8|20], that is half a point off.'},
+{t:'Slope from two points',q:'(3, −2) and (−3, 2)',ask:'Find the slope.',k:'n',v:'-2/3',
+ s:['m = [2 − (−2)|−3 − 3] = [4|−6]','Reduce and put the minus in front: <b>−[2|3]</b>','Sanity check: going left to right, y goes from 2 down to −2 → negative']},
 {t:'Slope & intercept',q:'y = 3x − 7',ask:'What are the slope and the y-intercept?',a:['m = 3, b = −7','m = −7, b = 3','m = 3x, b = 7','m = 3, b = 7'],
  s:['y = mx + b: the number in front of x is the slope → m = 3','The number by itself, <b>with its sign</b> → b = −7','Write m = 3, not 3x: the slope is just a number']},
 {t:'Proportional relationship',q:'x: 3, 6, 9 → y: 5, 10, 15',ask:'Is this a proportional relationship?',a:['Yes, [y|x] is always [5|3]','No, the numbers are different','No, it doesn’t go through 0','Yes, because y is bigger than x'],
@@ -189,23 +241,65 @@ const Q=[
  s:['Price of one: 2.40 ÷ 3 = 0.80','And here: 4.00 ÷ 5 = 0.80','Same unit rate → <b>proportional</b>, y = 0.8x']},
 {t:'Proportional relationship',q:'Train: 2 s → 25 m, 4 s → 50 m, 6 s → 75 m, 8 s → 100 m',ask:'Which equation?',a:['y = 12.5x','y = 25x','y = 2x','y = x + 23'],
  s:['Proportional: m = [y|x] = [25|2] = 12.5 (12.5 m every second)','Check another row: 100 ÷ 8 = 12.5 ✓','The line goes through 0, so b = 0 → <b>y = 12.5x</b>']},
-{t:'Equation from a graph',q:'What is the equation of this line?',g:{m:5/3,b:3,pts:[[-3,-2],[0,3]]},a:['y = [5|3]x + 3','y = −[5|3]x + 3','y = [3|5]x + 3','y = [5|3]x − 2'],
+{t:'Equation from a graph',k:'ln',v:'5/3,3',q:'What is the equation of this line?',g:{m:5/3,b:3,pts:[[-3,-2],[0,3]]},a:['y = [5|3]x + 3','y = −[5|3]x + 3','y = [3|5]x + 3','y = [5|3]x − 2'],
  s:['b is where the line crosses the y-axis: (0, 3) → b = 3','From (−3, −2) to (0, 3): up 5, right 3 → m = [5|3]','The line goes <b>up</b> from left to right → positive slope','y = [5|3]x + 3'],
  y:'On the Kuta worksheet (Writing Linear Equations #4) you wrote −[5|3]. If the line goes up, the slope is positive.'},
-{t:'Standard → slope-intercept',q:'10x − 3y = −15',ask:'Rewrite as y = mx + b.',a:['y = [10|3]x + 5','y = −[10|3]x − 5','y = [10|3]x − 5','y = −10x + 5'],
+{t:'Equation from a graph',q:'Write the equation of this line.',g:{m:-1.5,b:4,pts:[[0,4],[2,1]]},k:'ln',v:'-3/2,4',
+ s:['The line crosses the y-axis at (0, 4) → b = 4','From (0, 4) to (2, 1): down 3, right 2 → m = −[3|2]','The line goes down → negative slope','<b>y = −[3|2]x + 4</b>']},
+{t:'Equation from a graph',q:'Write the equation of this line.',g:{m:3,b:2,pts:[[0,2],[1,5]]},k:'ln',v:'3,2',
+ s:['b = 2: the line crosses at (0, 2)','From (0, 2) to (1, 5): up 3, right 1 → m = [3|1] = 3','<b>y = 3x + 2</b>'],y:'On the Kuta worksheet you wrote [3|1]x. Simplify it: [3|1] is just 3.'},
+{t:'Equation from a graph',q:'Write the equation of this line.',g:{m:1/3,b:-2,pts:[[0,-2],[3,-1]]},k:'ln',v:'1/3,-2',
+ s:['b = −2','From (0, −2) to (3, −1): up 1, right 3 → m = [1|3]','<b>y = [1|3]x − 2</b>'],r:'You got this one right on Lesson 2-4 Quiz (#6).'},
+{t:'Equation from a graph',q:'Write the equation of this line.',g:{m:-2,b:4,pts:[[0,4],[2,0]]},k:'ln',v:'-2,4',
+ s:['b = 4','From (0, 4) to (2, 0): down 4, right 2 → m = −[4|2] = −2','<b>y = −2x + 4</b>'],y:'On Lesson 2-4 Quiz (#10) you wrote −[4|2]x and your teacher wrote “Simplify”. −[4|2] = −2.'},
+{t:'Equation from a graph',q:'Write the equation of this line.',g:{m:0,b:-1},k:'ln',v:'0,-1',
+ s:['The line is flat (horizontal), so the slope is 0','Every point on it has y = −1','<b>y = −1</b>'],r:'Horizontal line → y = number. Vertical line → x = number.'},
+{t:'Standard → slope-intercept',k:'ln',v:'10/3,5',q:'10x − 3y = −15',ask:'Rewrite as y = mx + b.',a:['y = [10|3]x + 5','y = −[10|3]x − 5','y = [10|3]x − 5','y = −10x + 5'],
  s:['Subtract 10x: −3y = −10x − 15','Divide <b>every</b> term by −3','−10x ÷ (−3) = +[10|3]x, −15 ÷ (−3) = +5','y = [10|3]x + 5'],
  y:'You wrote −[10|3]x − 5: you forgot that negative ÷ negative = positive.'},
-{t:'Standard → slope-intercept',q:'x − 3y = 3',ask:'Rewrite as y = mx + b.',a:['y = [1|3]x − 1','y = −[1|3]x − 1','y = [1|3]x + 1','y = 3x − 1'],
+{t:'Standard → slope-intercept',k:'ln',v:'1/3,-1',q:'x − 3y = 3',ask:'Rewrite as y = mx + b.',a:['y = [1|3]x − 1','y = −[1|3]x − 1','y = [1|3]x + 1','y = 3x − 1'],
  s:['Subtract x: −3y = −x + 3','Divide by −3: −x ÷ (−3) = +[1|3]x, 3 ÷ (−3) = −1','y = [1|3]x − 1'],
  y:'You wrote −[1|3]x: same sign mistake. When you divide by a negative, every term changes sign.'},
 {t:'Standard → slope-intercept',q:'x + y = 4',ask:'Rewrite as y = mx + b.',a:['y = −x + 4','y = −x − 4','y = x + 4','y = x − 4'],
  s:['Get y by itself: subtract x from both sides','y = −x + 4','The 4 didn’t move, so its sign doesn’t change'],
  y:'You wrote −x − 4: only the term you move (x) changes sign.'},
-{t:'Standard → slope-intercept',q:'4x + 2y = −8',ask:'Rewrite it and find where the graph starts.',a:['y = −2x − 4, start at (0, −4)','y = 2x − 4, start at (0, −4)','y = −2x − 4, start at (−4, 0)','y = −4x − 8, start at (0, −8)'],
+{t:'Standard → slope-intercept',k:'ln',v:'-2,-4',q:'4x + 2y = −8',ask:'Rewrite as y = mx + b.',a:['y = −2x − 4, start at (0, −4)','y = 2x − 4, start at (0, −4)','y = −2x − 4, start at (−4, 0)','y = −4x − 8, start at (0, −8)'],
  s:['Subtract 4x: 2y = −4x − 8','Divide by 2: y = −2x − 4 (simplify [−4|2] to −2 right away)','Plot (0, −4) on the y-axis, then go down 2, right 1'],eg:{m:-2,b:-4,pts:[[0,-4],[1,-6]]},
  y:'On Lesson 2-4 Quiz (#7) your equation was right but the graph was wrong: the line went up. A negative slope means the line goes down. Your teacher also asked you to write −2 instead of −[4|2].'},
-{t:'Graphing',q:'y = [7|2]x − 2',ask:'How do you graph it?',a:['Plot (0, −2), then up 7, right 2','Plot (0, 2), then up 7, right 2','Plot (0, −2), then up 2, right 7','Plot (−2, 0), then up 7, right 2'],
- s:['b = −2 → first point on the y-axis: (0, −2)','m = [7|2] = [rise|run] → up 7, right 2 → point (2, 5)','Connect the two points with a line'],eg:{m:3.5,b:-2,pts:[[0,-2],[2,5]]}},
+{t:'Standard → slope-intercept',q:'7x + 2y = −10',ask:'Rewrite as y = mx + b.',k:'ln',v:'-7/2,-5',
+ s:['Subtract 7x: 2y = −7x − 10','Divide every term by 2: <b>y = −[7|2]x − 5</b>']},
+{t:'Standard → slope-intercept',q:'6x + 5y = −15',ask:'Rewrite as y = mx + b.',k:'ln',v:'-6/5,-3',
+ s:['Subtract 6x: 5y = −6x − 15','Divide every term by 5: <b>y = −[6|5]x − 3</b>'],r:'You got this one right on Lesson 2-4 Quiz (#8).'},
+{t:'Graph the line',q:'y = [1|4]x − 1',k:'gr',gr:{m:.25,b:-1},
+ s:['Start at b: plot (0, −1)','m = [1|4] = [rise|run]: up 1, right 4 → (4, 0)','Connect the points'],y:'On the first Kuta worksheet (#1) this one took a few tries. Rise is the top number, run is the bottom.'},
+{t:'Graph the line',q:'y = −x + 2',k:'gr',gr:{m:-1,b:2},
+ s:['Plot (0, 2)','m = −1 = [−1|1]: down 1, right 1 → (1, 1)']},
+{t:'Graph the line',q:'y = [4|3]x − 4',k:'gr',gr:{m:4/3,b:-4},
+ s:['Plot (0, −4)','Up 4, right 3 → (3, 0)']},
+{t:'Graph the line',q:'y = −3x − 3',k:'gr',gr:{m:-3,b:-3},
+ s:['Plot (0, −3)','m = −3 = [−3|1]: down 3, right 1 → (1, −6)','Or the other way: up 3, left 1 → (−1, 0). Same line']},
+{t:'Graph the line',q:'y = 4',k:'gr',gr:{m:0,b:4},
+ s:['y = 4 means every point has y = 4','It is a horizontal line: (0, 4) and (3, 4)']},
+{t:'Graph the line',q:'x = 5',k:'gr',gr:{x:5},
+ s:['x = 5 means every point has x = 5','It is a vertical line: (5, 0) and (5, 3)'],y:'On the Kuta worksheet (#8) you drew a horizontal line.',r:'x = number → vertical |. y = number → horizontal —.'},
+{t:'Graph the line',q:'y = [3|5]x − 1',k:'gr',gr:{m:.6,b:-1},
+ s:['Plot (0, −1)','Up 3, right 5 → (5, 2)']},
+{t:'Graph the line',q:'y = [6|5]x + 5',k:'gr',gr:{m:1.2,b:5},
+ s:['Plot (0, 5)','Up 6 would go off the grid, so go the other way: down 6, left 5 → (−5, −1)'],y:'On the Kuta worksheet (#12) your line went the wrong way.'},
+{t:'Graph the line',q:'y = 4x + 3',k:'gr',gr:{m:4,b:3},
+ s:['Plot (0, 3)','Up 4, right 1 would be (1, 7), off the grid. So go down 4, left 1 → (−1, −1)']},
+{t:'Graph the line',q:'4x + 2y = −8',k:'gr',gr:{m:-2,b:-4},
+ s:['First rewrite it: 2y = −4x − 8 → y = −2x − 4','Plot (0, −4)','Down 2, right 1 → (1, −6)'],y:'On Lesson 2-4 Quiz (#7) your line went up. A negative slope goes down.'},
+{t:'Graph the line',q:'x − 2y = −6',k:'gr',gr:{m:.5,b:3},
+ s:['Rewrite: −2y = −x − 6 → divide by −2 → y = [1|2]x + 3','Plot (0, 3)','Up 1, right 2 → (2, 4)'],r:'You got this one right on the Kuta worksheet (#6).'},
+{t:'Graph the line',q:'y = [7|2]x − 2',k:'gr',gr:{m:3.5,b:-2},
+ s:['Plot (0, −2)','Up 7, right 2 → (2, 5)'],r:'This is #50 on the midterm review.'},
+{t:'Graph the line',q:'y = −[1|3]x + 3',k:'gr',gr:{m:-1/3,b:3},
+ s:['Plot (0, 3)','Down 1, right 3 → (3, 2)']},
+{t:'Graph the line',q:'10x − 3y = −15',k:'gr',gr:{m:10/3,b:5},
+ s:['Rewrite: −3y = −10x − 15 → divide by −3 → y = [10|3]x + 5','Plot (0, 5)','Up 10 is off the grid, so down 10, left 3 → (−3, −5)']},
+{t:'Graph the line',q:'y = 2x − 3',k:'gr',gr:{m:2,b:-3},
+ s:['Plot (0, −3)','Up 2, right 1 → (1, −1)'],r:'You got this one right on Lesson 2-4 Quiz (#2).'},
 {t:'Special lines',q:'x = 5',ask:'What does the graph look like?',a:['A vertical line through x = 5','A horizontal line through y = 5','A line through (0, 0) and (5, 5)','A single point (5, 0)'],
  s:['x = 5 means every point has x = 5 and any y: (5, 0), (5, 3), (5, −2)','Those points stack on top of each other → a <b>vertical</b> line'],eg:{x:5},
  y:'On the first Kuta worksheet (#8) you drew a horizontal line.',r:'x = number → vertical |. y = number → horizontal —.'},
@@ -221,45 +315,163 @@ const Q=[
 {t:'Word problem',q:'Gym: $25 to sign up, plus $10 per month.',ask:'What is the total cost (y) after x months?',a:['y = 10x + 25','y = 25x + 10','y = 35x','y = 10x − 25'],
  s:['m is what repeats every month: $10 → m = 10','b is what you pay once at the start: $25 → b = 25','y = 10x + 25 (like Danny: y = 3x + 45)']}
 ];
-const N=Q.length,res=Array(N).fill(null);let cur=0,order=[],queue=[...Array(N).keys()];
-document.getElementById('cnt').textContent=N;const KEY='ty-quiz-mid-en';try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.length===N)s.forEach((v,i)=>res[i]=v)}catch(e){}
+const N=Q.length,res=Array(N).fill(null);let cur=0,queue=[...Array(N).keys()],gp=[],done=false;
+document.getElementById('cnt').textContent=N;
+const KEY='ty-quiz-mid-v3';try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.length===N)s.forEach((v,i)=>res[i]=v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}};
+
+/* ---------- numbers and fractions ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const norm=s=>s.replace(/[−–—]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/=</g,'<=').replace(/=>/g,'>=').replace(/\s+/g,' ').trim().toLowerCase();
+function num(s){s=s.trim().replace(/^\+\s*/,'');let m;
+  if(m=s.match(/^(-?)(\d+) (\d+)\/(\d+)$/)){const w=+m[2],a=+m[3],b=+m[4];if(!b)return null;return{n:(m[1]?-1:1)*(w*b+a),d:b,neat:a<b&&gcd(a,b)===1}}
+  s=s.replace(/ /g,'');let sg=1;
+  if(m=s.match(/^(-?)\((.+)\)$/)){if(m[1])sg=-1;s=m[2]}
+  if(m=s.match(/^(-?\d+)\/(-?\d+)$/)){const a=+m[1],b=+m[2];if(!b)return null;return{n:sg*a*Math.sign(b),d:Math.abs(b),neat:b>1&&gcd(a,b)===1}}
+  if(m=s.match(/^-?(\d+\.?\d*|\.\d+)$/)){const k=(s.split('.')[1]||'').length,d=10**k;return{n:sg*Math.round(parseFloat(s)*d),d,neat:true,dec:k>0}}
+  return null}
+const eq=(a,b)=>a.n*b.d===b.n*a.d;
+const neg=a=>({n:-a.n,d:a.d});
+const add=(a,b)=>({n:a.n*b.d+b.n*a.d,d:a.d*b.d});
+function fs(a){const g=gcd(a.n,a.d)||1,n=a.n/g,d=a.d/g,s=n<0?'−':'';return d===1?s+Math.abs(n):`${s}[${Math.abs(n)}|${d}]`}
+function lineStr(m,b){let s='y = ';
+  if(m.n!==0){const g=gcd(m.n,m.d),n=m.n/g,d=m.d/g;s+=(n<0?'−':'')+(d===1?(Math.abs(n)===1?'':Math.abs(n)):`[${Math.abs(n)}|${d}]`)+'x'}
+  if(b.n!==0||m.n===0){const v=fs(b);s+=m.n===0?v:(b.n<0?' − '+v.slice(1):' + '+v)}
+  return s}
+function line(s){s=norm(s).replace(/\s/g,'').replace(/[·*]/g,'').replace(/\(-/g,'(~');
+  if(s.startsWith('y='))s=s.slice(2);else if(s.endsWith('=y'))s=s.slice(0,-2);
+  if(!s||s.includes('='))return null;
+  const toks=s.match(/[+-]?[^+-]+/g);if(!toks)return null;
+  let m={n:0,d:1},b={n:0,d:1},neat=true,xs=0,cs=0;
+  for(let t of toks){t=t.replace(/~/g,'-');
+    if(t.includes('x')){xs++;let c=t.replace('x','');if(c.startsWith('/'))c='1'+c;else if(/^[+-]\//.test(c))c=c[0]+'1'+c.slice(1);
+      const p=c===''||c==='+'?{n:1,d:1,neat:true}:c==='-'?{n:-1,d:1,neat:true}:num(c);if(!p)return null;if(!p.neat)neat=false;m=add(m,p)}
+    else{const p=num(t);if(!p)return null;if(!p.neat)neat=false;b=add(b,p);cs++}}
+  if(xs>1||cs>1)neat=false;return{m,b,neat}}
+
+/* ---------- grading typed answers: {sc:1 | .5 | 0, msg} ---------- */
+const HALF=' On the test that is half a point off.';
+function grade(q,raw){let s=norm(raw);if(!s)return null;
+  if(q.k==='n'){s=s.replace(/^[a-z]\s*=\s*/,'');
+    if(/±|\+-|\+\/-/.test(s))return{sc:0,msg:'No ± here. Only x² gives two answers (±). A cube or a normal equation has just one.'};
+    const a=num(s),t=num(q.v);if(!a)return{sc:0,msg:'I couldn’t read that. Type a number like 7, −2.5 or −2/3.'};
+    if(eq(a,t))return a.neat?{sc:1}:{sc:.5,msg:`Right value, but not simplified. Write ${fs(t)}.`+HALF};
+    if(eq(neg(a),t))return{sc:0,msg:'Right number, wrong sign. Go back and check the + and −.'};
+    if(a.dec&&Math.abs(a.n/a.d-t.n/t.d)<.01)return{sc:.5,msg:`That is a rounded decimal. Write the exact fraction: ${fs(t)}.`};
+    return{sc:0}}
+  if(q.k==='pm'){s=s.replace(/^[a-z]\s*=\s*/,'');const t=num(q.v);let m;
+    if(m=s.match(/^(±|\+-|\+\/-)\s*(.+)$/)){const a=num(m[2]);if(a&&eq(a,t))return a.neat?{sc:1}:{sc:.5,msg:'Right, but simplify the number.'+HALF};return{sc:0}}
+    const parts=s.split(/\s*(?:,|or|and|;)\s*/).filter(Boolean).map(p=>num(p.replace(/^[a-z]\s*=\s*/,'')));
+    if(parts.length===2&&parts.every(Boolean)&&parts.some(p=>eq(p,t))&&parts.some(p=>eq(p,neg(t))))return{sc:1};
+    if(parts.length===1&&parts[0]&&(eq(parts[0],t)||eq(parts[0],neg(t))))return{sc:0,msg:`Only half of the answer. Both ${fs(t)} and −${fs(t)} work, so write ±${fs(t)} (type +- for ±).`};
+    return{sc:0}}
+  if(q.k==='ie'){s=s.replace(/\s/g,'');const [eop,ev]=q.v.split(','),t=num(ev),flip={'<':'>','>':'<','<=':'>=','>=':'<='};let op,val,m;
+    if(m=s.match(/^([a-z])(<=|>=|<|>)(.+)$/)){op=m[2];val=m[3]}else if(m=s.match(/^(.+?)(<=|>=|<|>)([a-z])$/)){op=flip[m[2]];val=m[1]}
+    const a=val&&num(val);if(!a)return{sc:0,msg:`I couldn’t read that. Type it like ${q.vr}<5 or ${q.vr}>=5 (≥).`};
+    if(eq(a,t)){if(op===eop)return a.neat?{sc:1}:{sc:.5,msg:`Right, but simplify the number: ${fs(t)}.`+HALF};
+      if(op[0]!==eop[0])return{sc:0,msg:'The number is right, but the sign points the wrong way. Did you multiply or divide by a negative? Then the sign flips.'};
+      return{sc:0,msg:'Almost: check “or equal”. &lt; and &gt; leave the number out; ≤ and ≥ include it. “At most” means ≤, “at least” means ≥.'}}
+    if(eq(neg(a),t))return{sc:0,msg:'The number has the wrong sign. Check your + and −.'};
+    return{sc:0}}
+  if(q.k==='ln'){const [tm,tb]=q.v.split(',').map(num),L=line(s);
+    if(!L)return{sc:0,msg:'I couldn’t read that. Type it like y=-2/3x+4.'};
+    const mo=eq(L.m,tm),bo=eq(L.b,tb);
+    if(mo&&bo)return L.neat?{sc:1}:{sc:.5,msg:`Right line, but simplify it: ${lineStr(tm,tb)}.`+HALF};
+    if(mo)return{sc:0,msg:eq(neg(L.b),tb)?'The slope is right, but b has the wrong sign.':'The slope is right, but b is not. b is where the line crosses the y-axis.'};
+    if(bo){if(L.m.n&&eq(neg(L.m),tm))return{sc:0,msg:'b is right, but the slope has the wrong sign. Line goes up → positive; goes down → negative. Dividing by a negative flips every sign.'};
+      if(L.m.n&&tm.n&&eq({n:L.m.d,d:L.m.n},tm))return{sc:0,msg:'b is right, but rise and run are swapped. Rise (up/down) goes on top.'};
+      return{sc:0,msg:'b is right, but the slope is not.'}}
+    return{sc:0}}
+}
+function answerText(q){if(q.k==='n')return(q.vr?q.vr+' = ':'')+fs(num(q.v));
+  if(q.k==='pm')return q.vr+' = ±'+fs(num(q.v));
+  if(q.k==='ie'){const [o,v]=q.v.split(',');return q.vr+' '+({'<':'&lt;','>':'&gt;','<=':'≤','>=':'≥'})[o]+' '+fs(num(v))}
+  if(q.k==='ln'){const [m,b]=q.v.split(',').map(num);return lineStr(m,b)}
+  if(q.k==='gr')return q.gr.x!=null?'x = '+q.gr.x:lineStr(toFrac(q.gr.m),toFrac(q.gr.b))}
+function toFrac(x){for(let d=1;d<=12;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return{n,d}}return{n:Math.round(x*100),d:100}}
+const pretty=s=>s.replace(/[−–—]/g,'-').replace(/\+\/-|\+-/g,'±').replace(/<=|=</g,'≤').replace(/>=|=>/g,'≥').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/(\d+)\s*\/\s*(\d+)/g,'[$1|$2]').replace(/-/g,'−');
+
+/* ---------- graphs ---------- */
 const P=v=>130+v*20,Y=v=>130-v*20;
-function graph(o){
-  let h=`<svg class="g" viewBox="0 0 260 260" role="img" aria-label="graph"><defs><clipPath id="c${o.id}"><rect x="10" y="10" width="240" height="240"/></clipPath></defs><g stroke="var(--grid)" stroke-width="1">`;
+function grid(id){let h=`<defs><clipPath id="c${id}"><rect x="10" y="10" width="240" height="240"/></clipPath></defs><g stroke="var(--grid)" stroke-width="1">`;
   for(let i=-6;i<=6;i++)h+=`<line x1="${P(i)}" y1="10" x2="${P(i)}" y2="250"/><line x1="10" y1="${Y(i)}" x2="250" y2="${Y(i)}"/>`;
   h+=`</g><g stroke="var(--mut)" stroke-width="1.5"><line x1="10" y1="130" x2="250" y2="130"/><line x1="130" y1="10" x2="130" y2="250"/></g><g fill="var(--mut)" font-size="10" font-family="Figtree">`;
-  for(const i of [-4,-2,2,4])h+=`<text x="${P(i)}" y="143" text-anchor="middle">${i}</text><text x="124" y="${Y(i)+3}" text-anchor="end">${i}</text>`;
-  h+=`<text x="244" y="124">x</text><text x="136" y="20">y</text></g><g clip-path="url(#c${o.id})">`;
+  for(const i of [-6,-4,-2,2,4,6])h+=`<text x="${P(i)}" y="143" text-anchor="middle">${i}</text><text x="124" y="${Y(i)+3}" text-anchor="end">${i}</text>`;
+  return h+`<text x="244" y="124">x</text><text x="136" y="20">y</text></g>`}
+const seg=(o,col,w,extra='')=>o.x!=null?`<line x1="${P(o.x)}" y1="10" x2="${P(o.x)}" y2="250" stroke="${col}" stroke-width="${w}"${extra}/>`:`<line x1="${P(-7)}" y1="${Y(o.m*-7+o.b)}" x2="${P(7)}" y2="${Y(o.m*7+o.b)}" stroke="${col}" stroke-width="${w}"${extra}/>`;
+function graph(o){let h=`<svg class="g" viewBox="0 0 260 260" role="img" aria-label="graph">${grid(o.id)}<g clip-path="url(#c${o.id})">`;
   const da=o.d?' stroke-dasharray="7 6"':'';
-  if(o.x!=null){if(o.sh)h+=`<rect x="${o.sh>0?P(o.x):10}" y="10" width="${o.sh>0?250-P(o.x):P(o.x)-10}" height="240" fill="#e6ff2e" opacity=".45"/>`;
-    h+=`<line x1="${P(o.x)}" y1="10" x2="${P(o.x)}" y2="250" stroke="var(--blue)" stroke-width="3"${da}/>`}
-  else{const a=-7,b=7,ya=o.m*a+o.b,yb=o.m*b+o.b;
-    if(o.sh){const e=o.sh>0?-40:300;h+=`<polygon points="${P(a)},${Y(ya)} ${P(b)},${Y(yb)} ${P(b)},${e} ${P(a)},${e}" fill="#e6ff2e" opacity=".45"/>`}
-    h+=`<line x1="${P(a)}" y1="${Y(ya)}" x2="${P(b)}" y2="${Y(yb)}" stroke="var(--blue)" stroke-width="3"${da}/>`}
+  if(o.x!=null){if(o.sh)h+=`<rect x="${o.sh>0?P(o.x):10}" y="10" width="${o.sh>0?250-P(o.x):P(o.x)-10}" height="240" fill="#e6ff2e" opacity=".45"/>`}
+  else if(o.sh){const a=-7,b=7,e=o.sh>0?-40:300;h+=`<polygon points="${P(a)},${Y(o.m*a+o.b)} ${P(b)},${Y(o.m*b+o.b)} ${P(b)},${e} ${P(a)},${e}" fill="#e6ff2e" opacity=".45"/>`}
+  h+=seg(o,'var(--blue)',3,da);
   for(const [px,py] of o.pts||[])h+=`<circle cx="${P(px)}" cy="${Y(py)}" r="5" fill="var(--red)"/>`;
   return h+'</g></svg>'}
-function dots(){document.getElementById('dots').innerHTML=Q.map((_,i)=>`<button class="${res[i]===true?'ok':res[i]===false?'bad':''}${i===cur?' on':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}
-function show(i){cur=i;const q=Q[i];order=q.a.map((_,k)=>k).sort(()=>Math.random()-.5);
-  document.getElementById('card').innerHTML=`<span class="tag">${i+1} of ${N} · ${q.t}</span><p class="q">${F(q.q)}</p>${q.ask?`<p class="ask">${q.ask}</p>`:q.g?'':'<p class="ask">Solve the equation.</p>'}${q.g?graph({...q.g,id:'q'}):''}<div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${j+1}</span><span>${F(q.a[k])}</span></button>`).join('')}</div><div id="fb"></div>`;
-  dots();window.scrollTo({top:0,behavior:'smooth'})}
-function pick(k){const q=Q[cur],ok=k===0;if(document.querySelector('.opt:disabled'))return;
-  if(res[cur]===null)res[cur]=ok;save();
-  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===0)b.classList.add('right');else if(v===k)b.classList.add('wrong')});
-  const last=queue.indexOf(cur)===queue.length-1;
-  document.getElementById('fb').innerHTML=`<div class="mark ${ok?'ok':'bad'}">${ok?'✓ Correct!':'✗ Not quite'}</div><div class="ex"><b>How to solve it:</b><ol>${q.s.map(x=>`<li>${F(x)}</li>`).join('')}</ol>${q.eg?graph({...q.eg,id:'e'}):''}${q.y?`<p class="you">${F(q.y)}</p>`:''}${q.r?`<p class="rule">${F(q.r)}</p>`:''}</div><div class="row"><button class="btn" id="next">${last?'See results':'Next →'}</button></div>`;
+function hisLine(){const [a,b]=gp;if(a[0]===b[0])return{x:a[0]};const m=(b[1]-a[1])/(b[0]-a[0]);return{m,b:a[1]-m*a[0]}}
+function pgraph(q,sol){let h=`<svg class="g pg${done?' done':''}" id="pg" viewBox="0 0 260 260" role="img" aria-label="grid: tap to put points">${grid('p')}<g clip-path="url(#cp)">`;
+  if(sol)h+=seg(q.gr,'var(--green)',4,' opacity=".85"');
+  if(gp.length===2)h+=seg(hisLine(),sol&&sol!=='ok'?'var(--red)':'var(--blue)',3);
+  for(const [x,y] of gp)h+=`<circle cx="${P(x)}" cy="${Y(y)}" r="6" fill="var(--blue)" stroke="#fff" stroke-width="2"/>`;
+  return h+'</g></svg>'}
+function gstat(){return gp.length===0?'Tap a point on the grid.':gp.length===1?`Point (${gp[0].join(', ')}). Tap one more.`:`Points (${gp[0].join(', ')}) and (${gp[1].join(', ')}). Tap a point again to remove it.`}
+function gradeGraph(q){const o=q.gr,L=hisLine(),E=1e-9;
+  if(o.x!=null){if(L.x===o.x)return{sc:1};if(L.x==null&&Math.abs(L.m)<E)return{sc:0,msg:`x = ${o.x} is a <b>vertical</b> line (|), not horizontal.`};return{sc:0,msg:`x = ${o.x} is a vertical line: every point has x = ${o.x}.`}}
+  if(L.x!=null)return{sc:0,msg:o.m===0?`y = ${o.b} is a <b>horizontal</b> line (—), not vertical.`:'Your line is vertical. Start at (0, b), then use rise over run.'};
+  if(Math.abs(L.m-o.m)<E&&Math.abs(L.b-o.b)<E)return{sc:1};
+  if(Math.abs(L.b-o.b)<E){if(Math.abs(L.m+o.m)<E)return{sc:0,msg:'Right starting point, but the line goes the wrong way. Positive slope goes up, negative goes down.'};
+    if(o.m&&Math.abs(L.m-1/o.m)<E)return{sc:0,msg:'Right starting point, but rise and run are swapped. The top number is up/down, the bottom number is right.'};
+    return{sc:0,msg:'Right starting point (0, b), but the slope is off. Count rise over run again.'}}
+  if(Math.abs(L.m-o.m)<E)return{sc:0,msg:`Right slope, but the line must cross the y-axis at (0, ${String(+o.b.toFixed(2)).replace('-','−')}).`};
+  return{sc:0,msg:'Not this line. Plot b on the y-axis first, then use rise over run.'}}
+
+/* ---------- screens ---------- */
+const kindTag={n:'type it',pm:'type it',ie:'type it',ln:'type it',gr:'graph it'};
+const keys={n:['−','/','.'],pm:['±','−','/'],ie:['&lt;','&gt;','≤','≥','−','/'],ln:['y=','x','+','−','/']};
+const hints={n:'Fractions: type 2/3. A negative: −2/3. Reduce fractions, or it is half a point off.',pm:'Type ± with the ± button (or +-).',ie:'Type it like x&lt;5 or x≥5. Use the buttons for ≤ and ≥.',ln:'Type it like y=−2/3x+4. Reduce the fractions.'};
+function dots(){document.getElementById('dots').innerHTML=Q.map((_,i)=>`<button class="${res[i]===1?'ok':res[i]===.5?'half':res[i]===0?'bad':''}${i===cur?' on':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}
+function show(i){cur=i;done=false;gp=[];const q=Q[i];
+  let body='';
+  if(q.k==='gr')body=`<div id="gw">${pgraph(q)}</div><p class="gstat" id="gs">${gstat()}</p><div class="row" style="margin-top:0"><button class="btn" id="chk" disabled>Check</button><button class="btn ghost" id="clr">Clear</button></div>`;
+  else if(q.k)body=`<div class="inrow">${q.vr&&q.k!=='ie'?`<span class="vr">${q.vr} =</span>`:''}<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="your answer" placeholder="${q.k==='ln'?'y = …':q.k==='ie'?q.vr+' …':'answer'}"><button class="btn" id="chk">Check</button></div><div class="kp">${keys[q.k].map(k=>`<button data-ins="${k}">${k}</button>`).join('')}<button data-ins="del" aria-label="delete">⌫</button></div><div class="pv" id="pv"></div><p class="hint">${hints[q.k]}</p>`;
+  else{const order=q.a.map((_,k)=>k).sort(()=>Math.random()-.5);body=`<div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${j+1}</span><span>${F(q.a[k])}</span></button>`).join('')}</div>`}
+  const ask=q.ask||(q.k==='gr'?'Graph the line: tap two points on the grid, then press Check.':q.g?'':'Solve the equation.');
+  document.getElementById('card').innerHTML=`<span class="tag">${i+1} of ${N} · ${q.t}</span>${q.k?`<span class="kind">${kindTag[q.k]}</span>`:''}<p class="q">${F(q.q)}</p>${ask?`<p class="ask">${ask}</p>`:''}${q.g?graph({...q.g,id:'q'}):''}${body}<div id="fb"></div>`;
+  dots();window.scrollTo({top:0,behavior:'smooth'});
+  const inp=document.getElementById('inp');if(inp&&matchMedia('(pointer:fine)').matches)inp.focus({preventScroll:true})}
+function feedback(q,r){if(res[cur]===null)res[cur]=r.sc;save();done=true;
+  const last=queue.indexOf(cur)===queue.length-1,cls=r.sc===1?'ok':r.sc===.5?'half':'bad';
+  document.getElementById('fb').innerHTML=`<div class="mark ${cls}">${r.sc===1?'✓ Correct!':r.sc===.5?'½ Half a point':'✗ Not quite'}</div>${r.msg?`<p class="why">${F(r.msg)}</p>`:''}${q.k&&r.sc<1?`<p class="ans">Answer: <b>${F(answerText(q))}</b></p>`:''}<div class="ex"><b>How to solve it:</b><ol>${q.s.map(x=>`<li>${F(x)}</li>`).join('')}</ol>${q.eg?graph({...q.eg,id:'e'}):''}${q.y?`<p class="you">${F(q.y)}</p>`:''}${q.r?`<p class="rule">${F(q.r)}</p>`:''}</div><div class="row"><button class="btn" id="next">${last?'See results':'Next →'}</button></div>`;
   dots();document.getElementById('next').focus({preventScroll:true})}
+function pick(k){const q=Q[cur];if(document.querySelector('.opt:disabled'))return;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===0)b.classList.add('right');else if(v===k)b.classList.add('wrong')});
+  feedback(q,{sc:k===0?1:0})}
+function check(){const q=Q[cur];if(done)return;
+  if(q.k==='gr'){if(gp.length<2)return;const r=gradeGraph(q);done=true;document.getElementById('gw').innerHTML=pgraph(q,r.sc===1?'ok':'bad');
+    document.getElementById('gs').innerHTML=r.sc===1?'Your line is right.':'Green is the right line. Red is yours.';
+    document.getElementById('chk').disabled=true;document.getElementById('clr').disabled=true;return feedback(q,r)}
+  const inp=document.getElementById('inp'),r=grade(q,inp.value);if(!r){inp.focus();return}
+  inp.readOnly=true;inp.classList.add(r.sc===1?'ok':r.sc===.5?'half':'bad');document.getElementById('chk').disabled=true;
+  document.querySelectorAll('.kp button').forEach(b=>b.disabled=true);feedback(q,r)}
 function next(){const p=queue.indexOf(cur);if(p<queue.length-1)show(queue[p+1]);else end()}
-function end(){const good=res.filter(v=>v===true).length,bad=res.map((v,i)=>v===false?i:-1).filter(i=>i>=0);
-  document.getElementById('card').innerHTML=`<span class="tag">Results</span><div class="score">${good} / ${N}</div><p>${good===N?'Perfect. You are ready for the test!':good>=N*.8?'Almost there. Go over your mistakes once more.':'Redo your mistakes, then take the whole quiz again. It will get easier.'}</p>${bad.length?`<b>Review these:</b><ul class="list">${bad.map(i=>`<li>${i+1}. ${Q[i].t}: ${F(Q[i].q)}</li>`).join('')}</ul>`:''}<div class="row">${bad.length?'<button class="btn" id="redo">Redo mistakes</button>':''}<button class="btn ghost" id="restart">Start over</button></div>`;
+function end(){const got=res.reduce((s,v)=>s+(v||0),0),bad=res.map((v,i)=>v!==null&&v<1?i:-1).filter(i=>i>=0),ans=res.filter(v=>v!==null).length;
+  document.getElementById('card').innerHTML=`<span class="tag">Results</span><div class="score">${got} / ${N}</div><p>${ans<N?`You answered ${ans} of ${N}. `:''}${got===N?'Perfect. You are ready for the test!':got>=N*.8?'Almost there. Go over your mistakes once more.':'Redo your mistakes, then take the whole quiz again. It will get easier.'}</p>${bad.length?`<b>Review these:</b><ul class="list">${bad.map(i=>`<li>${i+1}. ${Q[i].t}: ${F(Q[i].q)}${res[i]===.5?' (½: simplify)':''}</li>`).join('')}</ul>`:''}<div class="row">${bad.length?'<button class="btn" id="redo">Redo mistakes</button>':''}<button class="btn ghost" id="restart">Start over</button></div>`;
   cur=-1;dots()}
 document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)return pick(+o.dataset.k);
   const d=e.target.closest('.dots button');if(d){queue=[...Array(N).keys()];return show(+d.dataset.i)}
-  const id=e.target.id;if(id==='next')next();
-  if(id==='redo'){queue=res.map((v,i)=>v===false?i:-1).filter(i=>i>=0);queue.forEach(i=>res[i]=null);save();show(queue[0])}
+  const kb=e.target.closest('[data-ins]');if(kb&&!done){const inp=document.getElementById('inp'),t=kb.dataset.ins.replace('&lt;','<').replace('&gt;','>'),a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;
+    if(t==='del'){const s=a===b?Math.max(0,a-1):a;inp.value=inp.value.slice(0,s)+inp.value.slice(b);inp.setSelectionRange(s,s)}
+    else{inp.value=inp.value.slice(0,a)+t+inp.value.slice(b);inp.setSelectionRange(a+t.length,a+t.length)}
+    inp.dispatchEvent(new Event('input',{bubbles:true}));if(matchMedia('(pointer:fine)').matches)inp.focus();return}
+  const svg=e.target.closest('#pg');if(svg&&!done){const r=svg.getBoundingClientRect(),x=Math.round(((e.clientX-r.left)/r.width*260-130)/20),y=Math.round((130-(e.clientY-r.top)/r.height*260)/20);
+    if(Math.abs(x)>6||Math.abs(y)>6)return;const k=gp.findIndex(p=>p[0]===x&&p[1]===y);
+    if(k>=0)gp.splice(k,1);else{gp.push([x,y]);if(gp.length>2)gp.shift()}
+    document.getElementById('gw').innerHTML=pgraph(Q[cur]);document.getElementById('gs').textContent=gstat();document.getElementById('chk').disabled=gp.length<2;return}
+  const id=e.target.id;if(id==='next')next();if(id==='chk')check();
+  if(id==='clr'&&!done){gp=[];document.getElementById('gw').innerHTML=pgraph(Q[cur]);document.getElementById('gs').textContent=gstat();document.getElementById('chk').disabled=true}
+  if(id==='redo'){queue=res.map((v,i)=>v!==null&&v<1?i:-1).filter(i=>i>=0);queue.forEach(i=>res[i]=null);save();show(queue[0])}
   if(id==='restart'){res.fill(null);save();queue=[...Array(N).keys()];show(0)}});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const n=+e.key;
-  const b=document.querySelectorAll('.opt');if(n>=1&&n<=b.length&&!b[0].disabled)b[n-1].click();else if(e.key==='Enter'&&document.getElementById('next'))next()});
+document.addEventListener('input',e=>{if(e.target.id==='inp')document.getElementById('pv').innerHTML=e.target.value.trim()?F(pretty(e.target.value)):''});
+document.addEventListener('keydown',e=>{if(e.target.id==='inp'){if(e.key==='Enter'){e.preventDefault();done?next():check()}return}
+  const n=+e.key,b=document.querySelectorAll('.opt');if(n>=1&&n<=b.length&&!b[0].disabled)b[n-1].click();else if(e.key==='Enter'&&document.getElementById('next'))next()});
 const first=res.findIndex(v=>v===null);if(first<0)end();else show(first);
 }
 </script>
