@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Algebra midterm quiz</title>
+<meta name="claude:search" content="A practice quiz for a Pre-Algebra midterm: multi-step equations, number of solutions, slope, slope-intercept form, standard form and graphing inequalities. Pick an answer and it marks it right or wrong at once with a step-by-step explanation in Russian and a small graph. Looks like graph paper with highlighter marks, like a teacher's checked worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly tutor at the desk, short and clear
+   IDEA: the checked study guide itself: graph paper, yellow highlighter ticks, red pencil
+   PICTURE: the question card with its graph, marked as soon as you answer
+   COLOUR and TYPE: blue ink on graph paper, highlighter yellow, pencil red; Figtree + Kalam marks
+   LAYOUT: one column, progress dots on top, one card at a time, explanation unfolds below */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0e1526);--grid:light-dark(#dbe4f3,#1b2742);--ink:light-dark(#12203d,#e7edfa);--mut:light-dark(#5a6987,#9aa8c4);--card:light-dark(#fff,#15203a);--edge:light-dark(#cfd9ea,#26355a);--blue:light-dark(#2148c0,#8fb0ff);--hl:#e6ff2e;--red:light-dark(#d3362b,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 60px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px}
+.hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:#12203d;padding:0 4px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);background:var(--card);color:var(--mut);font:600 12px Figtree;cursor:pointer;padding:0}
+.dots button.on{border-color:var(--blue);color:var(--blue)}
+.dots button.ok{background:var(--hl);border-color:var(--hl);color:#12203d}
+.dots button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 30px -18px rgba(18,32,61,.35)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.q{font-size:clamp(21px,4.4vw,27px);font-weight:800;line-height:1.3;margin:0 0 6px}
+.ask{color:var(--mut);margin:0 0 14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 2px}
+.fr b{font-weight:inherit;padding:0 2px}.fr b:first-child{border-bottom:1.5px solid currentColor}
+.g{display:block;width:100%;max-width:260px;margin:8px auto 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border:2px solid var(--edge);border-radius:14px;background:transparent;color:inherit;font:600 18px Figtree;text-align:left;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.dots button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--edge);display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.opt.right{background:var(--hl);border-color:var(--hl);color:#12203d}.opt.right .k{border-color:#12203d55;color:#12203d}
+.opt.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.mark{font:700 30px Kalam,cursive;margin:16px 0 4px;transform:rotate(-2deg);transform-origin:left}
+.mark.ok{color:light-dark(#4c7a00,var(--hl))}.mark.bad{color:var(--red)}
+.ex{border-top:1.5px dashed var(--edge);margin-top:8px;padding-top:12px;animation:in .35s ease}
+.ex ol{margin:0;padding-left:22px}.ex li{margin:4px 0}
+.you{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--red);background:light-dark(#fff3f1,#2a1a22);border-radius:0 10px 10px 0;font-size:16px}
+.rule{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--hl);background:light-dark(#fbffe0,#1f2a20);border-radius:0 10px 10px 0;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:light-dark(#fff,#0e1526);font:800 17px Figtree;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.score{font:700 clamp(56px,14vw,96px)/1 Kalam,cursive;margin:6px 0}
+.list{margin:10px 0 0;padding-left:20px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.ex{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pre-Algebra midterm: <span class="hl">practice</span></h1>
+  <p class="sub">Test on December 15. <span id="cnt"></span> questions from your study guide, the midterm review and your old quizzes. Pick an answer and the quiz tells you right away if it's correct and shows the steps. If you got one wrong before, it shows where. Keys 1–4 work too.</p>
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+{
+const F=s=>s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="fr"><b>$1</b><b>$2</b></span>');
+const SOL=['No solution','One solution','Infinitely many solutions'];
+const Q=[
+{t:'Integers',q:'(−6) + 24',ask:'Evaluate.',a:['18','−30','30','−18'],
+ s:['Different signs: subtract the smaller absolute value from the larger: 24 − 6 = 18','Keep the sign of the number with the larger absolute value. 24 is positive → <b>18</b>'],
+ y:'On review #3 you wrote −30. That happens when you add the absolute values and keep the minus, but that rule is only for same signs.'},
+{t:'Integers',q:'−8 − (−2)',ask:'Evaluate.',a:['−6','−10','6','10'],
+ s:['Keep, Change, Change: −8 + (+2)','Different signs: 8 − 2 = 6, keep the sign of −8 → <b>−6</b>']},
+{t:'Rational numbers',q:'(−[5|8]) ÷ ([15|16])',ask:'Evaluate and simplify.',a:['−[2|3]','−[75|128]','[2|3]','−[3|2]'],
+ s:['Dividing by a fraction = multiplying by its reciprocal: −[5|8] · [16|15]','Cross-simplify: 5 and 15 → 1 and 3; 16 and 8 → 2 and 1','−[1·2|1·3] = <b>−[2|3]</b> (different signs → negative)']},
+{t:'Roots',q:'√121',ask:'Evaluate.',a:['11','12','60.5','±11'],
+ s:['Which number squared gives 121? 11 · 11 = 121 → <b>11</b>','Check the neighbor: 12 · 12 = 144, too big','The √ sign means the positive (principal) root only'],
+ y:'On review #19 you wrote 12. Learn the squares up to 15: 121, 144, 169, 196, 225.'},
+{t:'Roots',q:'∛(−8)',ask:'Evaluate.',a:['−2','2','±2','No answer'],
+ s:['Which number multiplied by itself 3 times gives −8?','(−2)·(−2)·(−2) = 4·(−2) = −8 → <b>−2</b>','A cube root of a negative number exists, and it is negative'],
+ y:'On review #20 you wrote 2. But 2·2·2 = +8, not −8.'},
+{t:'Roots',q:'x² = 100',ask:'Solve.',a:['x = ±10','x = 10','x = 50','x = ±50'],
+ s:['x² = p → x = ±√p (two solutions)','10² = 100 and (−10)² = 100 → <b>x = ±10</b>'],
+ y:'On review #21 you wrote only 10, but (−10)² is also 100. On #22 you used ± correctly, so do the same here.'},
+{t:'Roots',q:'x³ = −27',ask:'Solve.',a:['x = −3','x = ±3','x = ±∛(−27)','x = 3'],
+ s:['x³ = p → x = ∛p (one solution, no ±)','(−3)³ = −27 → <b>x = −3</b>'],
+ y:'On review #24 you used ±. You need ± only for squares (x²), not for cubes (x³).',r:'x² → ±√. x³ → one ∛, and the sign stays.'},
+{t:'Roots',q:'√65 ☐ 8',ask:'Which sign makes it true?',a:['&gt;','≥','&lt;','='],
+ s:['8 = √64','65 is greater than 64 → √65 is greater than √64 → <b>√65 &gt; 8</b>','≥ means “greater than <i>or equal to</i>”. They are not equal here, so use just &gt;'],
+ y:'On review #18 you wrote ≥. The direction is right, but you need the strict sign &gt;.'},
+{t:'Real numbers',q:'4, √15, [13|3], 3.9',ask:'Order from least to greatest:',a:['√15, 3.9, 4, [13|3]','3.9, √15, 4, [13|3]','√15, 4, 3.9, [13|3]','4, 3.9, √15, [13|3]'],
+ s:['Turn everything into decimals','√15 is between √9 = 3 and √16 = 4, close to 4 → ≈ 3.87','[13|3] = 13 ÷ 3 ≈ 4.33','3.87 &lt; 3.9 &lt; 4 &lt; 4.33']},
+{t:'Real numbers',q:'−10',ask:'Classify the number.',a:['Integer and rational','Whole, integer and rational','Rational only','Irrational'],
+ s:['Whole numbers are 0, 1, 2, 3… with no negatives → −10 is not whole','Integers include negatives → yes','Rational: it can be written as the fraction −[10|1] → yes']},
+{t:'Exponents',q:'4<sup>5</sup> · 4<sup>2</sup>',ask:'Simplify.',a:['4<sup>7</sup>','4<sup>10</sup>','16<sup>7</sup>','4<sup>3</sup>'],
+ s:['Multiplying with the same base → <b>add</b> the exponents: 5 + 2 = 7','4<sup>7</sup> (the base 4 stays the same)'],r:'Multiply → add. Divide → subtract. Power of a power → multiply.'},
+{t:'Exponents',q:'[a<sup>−3</sup>|b<sup>−2</sup>] when a = 5, b = 6',ask:'Evaluate.',a:['[36|125]','[125|36]','[25|216]','−[36|125]'],
+ s:['A negative exponent moves the number across the fraction bar: [a<sup>−3</sup>|b<sup>−2</sup>] = [b²|a³]','= [6²|5³] = <b>[36|125]</b>','A negative exponent does NOT make the number negative!']},
+{t:'Exponents',q:'7<sup>−2</sup> · (−3)<sup>2</sup>',ask:'Simplify.',a:['[9|49]','−[9|49]','−[6|14]','[49|9]'],
+ s:['7<sup>−2</sup> = [1|7²] = [1|49]','(−3)² = (−3)·(−3) = +9','[1|49] · 9 = <b>[9|49]</b>']},
+{t:'Distributive property',q:'40 = 4(x − 2) + 2x',a:['x = 8','x = 24','x = 6','x = 7'],
+ s:['Distribute: 4·x = 4x, 4·(−2) = −8 → 40 = 4x − 8 + 2x','Combine like terms: 4x + 2x = <b>6x</b> → 40 = 6x − 8','Add 8 to both sides: 48 = 6x','Divide by 6: <b>x = 8</b>','Check: 4(8 − 2) + 2·8 = 24 + 16 = 40 ✓'],
+ y:'In the study guide you wrote 4x + 2x = 2x, so you got x = 24. Like terms add up: 4 + 2 = 6.'},
+{t:'Distributive property',q:'−3(4r − 8) = −36',a:['r = 5','r = 1','r = −5','r = −1'],
+ s:['Distribute: −3·4r = −12r, −3·(−8) = <b>+24</b> → −12r + 24 = −36','Subtract 24: −36 − 24 = <b>−60</b> → −12r = −60','Divide by −12: negative ÷ negative = positive → <b>r = 5</b>','Check: −3(20 − 8) = −3·12 = −36 ✓'],
+ y:'You got 12r = 12. The mistake is in −36 − 24: that is −60, not −12.'},
+{t:'Fractions',q:'[4|7]x + [5|14]x = 39',a:['x = 42','x = [13|546]','x = 36','x = 3'],
+ s:['Common denominator 14: [4|7] = [8|14] → [8|14]x + [5|14]x = [13|14]x','So [13|14]x = 39','To get rid of the fraction, multiply by its <b>reciprocal</b> [14|13]: x = 39 · [14|13]','39 ÷ 13 = 3, and 3 · 14 = <b>42</b>'],
+ y:'You got [13|546]: you multiplied by [1|39]. You need to divide 39 by the fraction, which means multiplying 39 by [14|13].'},
+{t:'Variables on both sides',q:'4j + 3 = 12 − 32j',a:['j = [1|4]','j = 4','j = [9|28]','j = −[1|4]'],
+ s:['Get j on the left: add 32j to both sides → 36j + 3 = 12','Subtract 3: 36j = 9','Divide by 36: j = [9|36] = <b>[1|4]</b>','Check: 4·[1|4] + 3 = 4 and 12 − 32·[1|4] = 12 − 8 = 4 ✓'],
+ y:'You wrote 15 − 28j: you combined numbers with j terms. Numbers and variables are different things, so they can’t be added together.'},
+{t:'Variables on both sides',q:'3 + 6d = 3d − 15',a:['d = −6','d = −4','d = 6','d = 2'],
+ s:['Subtract 3d from both sides: 3 + 3d = −15','Subtract 3: 3d = −18','Divide by 3: <b>d = −6</b>','Check: 3 + 6·(−6) = −33 and 3·(−6) − 15 = −33 ✓'],
+ y:'You wrote 9d − 12: you added 3d instead of subtracting it. When you move something across the “=”, you do the opposite operation.'},
+{t:'Variables on both sides',q:'5.3g + 9 = 2.3g + 15',a:['g = 2','g = 8','g = 0.5','g = 3'],
+ s:['Subtract 2.3g: 3g + 9 = 15','Subtract 9: 3g = 6','Divide by 3: <b>g = 2</b>'],
+ y:'You wrote 7.6g + 24: you added the left and right sides together. Never get rid of the “=”. Move one term at a time.'},
+{t:'Fractions',q:'[1|3](x + 6) = [1|2](x − 3)',a:['x = 21','x = −21','x = 3','x = 15'],
+ s:['Multiply both sides by 6 to clear the fractions: 2(x + 6) = 3(x − 3)','Distribute: 2x + 12 = 3x − 9','Subtract 2x: 12 = x − 9','Add 9: <b>x = 21</b>'],
+ r:'You got this one right. “Multiply everything by the common denominator” works for any equation with fractions.'},
+{t:'Fractions',q:'[2|5](x + 10) = [1|2](x − 4)',a:['x = 60','x = 20','x = −20','x = 6'],
+ s:['Multiply both sides by 10: 4(x + 10) = 5(x − 4)','4x + 40 = 5x − 20','Subtract 4x: 40 = x − 20','Add 20: <b>x = 60</b>','Check: [2|5]·70 = 28 and [1|2]·56 = 28 ✓'],
+ y:'On your worksheet (#14 and #16) you got x = 20. Your first steps were right: −[1|10]x = −6. Then x = −6 ÷ (−[1|10]) = −6 · (−10) = 60.'},
+{t:'Fractions',q:'[5|6]x − 3 = [1|3]x + 1',a:['x = 8','x = [3|28]','x = 2','x = 12'],
+ s:['Subtract [1|3]x = [2|6]x: [3|6]x − 3 = 1, which is [1|2]x − 3 = 1','Add 3: [1|2]x = 4','Multiply by 2: <b>x = 8</b>'],
+ y:'On your worksheet (#12) you got lost. [3|6] = [1|2], and if [1|2]x = 4, then x = 4 · 2 = 8.'},
+{t:'Fractions',q:'[5|8]x + 4 = [3|8]x + 12',a:['x = 32','x = 2','x = 8','x = 16'],
+ s:['Subtract [3|8]x: [2|8]x + 4 = 12','Subtract 4: [2|8]x = 8, which is [1|4]x = 8','Multiply by 4: <b>x = 32</b>']},
+{t:'Fractions',q:'[m|3] + 4 = 1',a:['m = −9','m = 9','m = −1','m = 15'],
+ s:['Subtract 4: [m|3] = −3','Multiply by 3: <b>m = −9</b>']},
+{t:'Combine like terms',q:'6 + 3b − 11b = 22',a:['b = −2','b = 2','b = −[28|8]','b = 4'],
+ s:['Combine like terms: 3b − 11b = −8b → 6 − 8b = 22','Subtract 6: −8b = 16','Divide by −8: <b>b = −2</b>']},
+{t:'Distributive property',q:'2(w + 3) = 5w − 3',a:['w = 3','w = 1','w = −3','w = [9|7]'],
+ s:['Distribute: 2w + 6 = 5w − 3','Subtract 2w: 6 = 3w − 3','Add 3: 9 = 3w → <b>w = 3</b>']},
+{t:'Distributive property',q:'2(x − 3) + 3 = 6x − 5',a:['x = [1|2]','x = 2','x = −[1|2]','x = 1'],
+ s:['Distribute: 2x − 6 + 3 = 6x − 5 → 2x − 3 = 6x − 5','Subtract 2x: −3 = 4x − 5','Add 5: 2 = 4x → x = [2|4] = <b>[1|2]</b>']},
+{t:'Number of solutions',q:'7x + 3x − 8 = 2(5x − 4)',a:[SOL[2],SOL[0],SOL[1]],
+ s:['Left side: 7x + 3x − 8 = 10x − 8','Right side: 2(5x − 4) = 10x − 8','Both sides are <b>the same</b>. Subtract 10x: −8 = −8, always true','So any x works → infinitely many solutions'],
+ y:'You wrote no solution. Simplify both sides first, then compare.'},
+{t:'Number of solutions',q:'49x + 9 = 49x + 83',a:[SOL[0],SOL[2],SOL[1]],
+ s:['The x terms are the same: 49x and 49x','The numbers are different: 9 and 83','Subtract 49x: 9 = 83, which is false → <b>no solution</b>'],
+ y:'You wrote infinitely many, so you swapped it with the previous question.',
+ r:'Shortcut: same x terms and same numbers → infinitely many. Same x terms, different numbers → no solution. Different x terms → one solution.'},
+{t:'Number of solutions',q:'6x − 4 = 3(2x + 1)',a:[SOL[0],SOL[1],SOL[2]],
+ s:['Distribute on the right: 3(2x + 1) = 6x + 3','Compare 6x − 4 and 6x + 3: same x terms, different numbers (−4 ≠ 3)','→ <b>no solution</b>']},
+{t:'Number of solutions',q:'3(x − 2) = 2x + 1',a:[SOL[1],SOL[0],SOL[2]],
+ s:['Distribute: 3x − 6 = 2x + 1','Different x terms (3x and 2x) → one solution','Subtract 2x: x − 6 = 1 → x = 7']},
+{t:'Number of solutions',q:'−3x + 5 = 3x + 5',a:[SOL[1],SOL[2],SOL[0]],
+ s:['The x terms are <b>different</b>: −3x and 3x (different signs!)','Add 3x: 5 = 6x + 5 → 0 = 6x → <b>x = 0</b>','x = 0 is an answer too, so there is one solution'],
+ y:'On quiz 2.3 (#2) you wrote infinite: you saw 5 = 5 and missed that x didn’t cancel. If you end with x = 0, there is one solution.'},
+{t:'Number of solutions',q:'−(x + 7) = −x − 7',a:[SOL[2],SOL[0],SOL[1]],
+ s:['Distribute: −(x + 7) = −x − 7','Both sides are the same: −x − 7','Add x: −7 = −7, which is true → infinitely many'],
+ y:'On quiz 2.3 (#7) you got 0 = 0 but wrote no solution. A true statement (0 = 0, 5 = 5) → infinitely many.'},
+{t:'Number of solutions',q:'8x − 3 = 8(x − 3)',a:[SOL[0],SOL[2],SOL[1]],
+ s:['Distribute: 8x − 3 = 8x − 24','Subtract 8x: −3 = −24, which is false','→ <b>no solution</b>'],
+ y:'On quiz 2.3 (#8 and #9) you got 0 = 21 and 0 = 4 but wrote infinite. A false statement (0 = 21) → no solution.',r:'Look at your last line. x is still there → one solution. True (5 = 5) → infinitely many. False (0 = 21) → no solution.'},
+{t:'Number of solutions',q:'3(2x − 5) = 5(3x − 2)',a:[SOL[1],SOL[0],SOL[2]],
+ s:['Distribute: 6x − 15 = 15x − 10','Different x terms (6x and 15x) → one solution','Subtract 15x: −9x − 15 = −10 → −9x = 5 → x = −[5|9]'],
+ y:'On quiz 2.3 (#10) you got to −9x = 5 and wrote no solution. But x is still there, so there is one solution: x = −[5|9]. A fraction is a normal answer.'},
+{t:'Number of solutions',q:'10z − 7 = 5(2z − 1) − 2',a:[SOL[2],SOL[0],SOL[1]],
+ s:['Distribute on the right: 10z − 5 − 2 = 10z − 7','Both sides are the same → −7 = −7 → infinitely many']},
+{t:'Inequalities',q:'[p|−2] + 5 &gt; 13',ask:'Solve the inequality.',a:['p &lt; −16','p &gt; −16','p &gt; 16','p &lt; 16'],
+ s:['Subtract 5: [p|−2] &gt; 8','Multiply by −2. When you multiply or divide by a <b>negative</b>, flip the sign: p &lt; −16'],
+ y:'On quiz 2.1b (#7) you wrote p &gt; −16: you didn’t flip the sign.',r:'Multiply or divide by a negative → flip the inequality sign. Adding and subtracting never flip it.'},
+{t:'Inequalities',q:'−5n − 16 &gt; 4',ask:'Solve the inequality.',a:['n &lt; −4','n &gt; −4','n &lt; 4','n &gt; 4'],
+ s:['Add 16: −5n &gt; 20','Divide by −5 and flip the sign: <b>n &lt; −4</b>','On a number line: open circle at −4, arrow to the left'],
+ y:'On quiz 2.1b (#9) you wrote n &gt; −4 and drew the arrow to the right.'},
+{t:'Inequalities',q:'15 − 4k &lt; 31',ask:'Solve the inequality.',a:['k &gt; −4','k &lt; 11.5','k &lt; −4','k &gt; 4'],
+ s:['<b>Subtract</b> 15 from both sides: −4k &lt; 16','Divide by −4 and flip the sign: <b>k &gt; −4</b>'],
+ y:'On quiz 2.1b (#6) you added 15 instead of subtracting. The 15 is positive, so you remove it by subtracting.'},
+{t:'Inequalities',q:'Car rental: $45 plus $0.20 per mile. Budget: at most $100.',ask:'What is the maximum number of miles (m)?',a:['m ≤ 275','m ≤ 2.75','m &lt; 275','m ≤ 500'],
+ s:['“At most” means no more than → ≤: 45 + 0.20m ≤ 100','Subtract 45: 0.20m ≤ 55','Divide: 55 ÷ 0.20 = 550 ÷ 2 = 275 → <b>m ≤ 275</b>','Check: 0.20 · 275 = 55, plus 45 = 100 ✓'],
+ y:'On quiz 2.1b (#10) you got 2.75: the decimal point was in the wrong spot. To divide by 0.20, move the decimal point in both numbers: 550 ÷ 2.'},
+{t:'Slope from two points',q:'(0, 10) and (24, 6)',ask:'Find the slope.',a:['−[1|6]','[1|6]','−6','6'],
+ s:['m = [y₂ − y₁|x₂ − x₁] = [6 − 10|24 − 0]','= [−4|24] = <b>−[1|6]</b>','Sanity check: y went down from 10 to 6, so the line goes down → negative slope'],
+ y:'You wrote [1|6]: the numbers are right, but you lost the minus sign.'},
+{t:'Slope from two points',q:'(1, 8) and (4, 2)',ask:'Find the slope.',a:['−2','2','−[1|2]','[1|2]'],
+ s:['m = [2 − 8|4 − 1] = [−6|3]','= <b>−2</b>','The change in y always goes on top, the change in x on the bottom. Mix them up and you get −[1|2]']},
+{t:'Slope from two points',q:'(2, 1) and (4, 5)',ask:'Find the slope.',a:['2','[1|2]','3','−2'],
+ s:['m = [5 − 1|4 − 2] = [4|2] = <b>2</b>']},
+{t:'Slope & intercept',q:'y = 3x − 7',ask:'What are the slope and the y-intercept?',a:['m = 3, b = −7','m = −7, b = 3','m = 3x, b = 7','m = 3, b = 7'],
+ s:['y = mx + b: the number in front of x is the slope → m = 3','The number by itself, <b>with its sign</b> → b = −7','Write m = 3, not 3x: the slope is just a number']},
+{t:'Proportional relationship',q:'x: 3, 6, 9 → y: 5, 10, 15',ask:'Is this a proportional relationship?',a:['Yes, [y|x] is always [5|3]','No, the numbers are different','No, it doesn’t go through 0','Yes, because y is bigger than x'],
+ s:['Check [y|x] in each row: [5|3], [10|6] = [5|3], [15|9] = [5|3]','The ratio is constant → proportional, y = [5|3]x']},
+{t:'Proportional relationship',q:'3 apples for $2.40, 5 apples for $4.00',ask:'Is it proportional?',a:['Yes, $0.80 per apple both times','No, the prices are different','No, 2.40 ≠ 4.00','Yes, the difference is $1.60'],
+ s:['Price of one: 2.40 ÷ 3 = 0.80','And here: 4.00 ÷ 5 = 0.80','Same unit rate → <b>proportional</b>, y = 0.8x']},
+{t:'Proportional relationship',q:'Train: 2 s → 25 m, 4 s → 50 m, 6 s → 75 m, 8 s → 100 m',ask:'Which equation?',a:['y = 12.5x','y = 25x','y = 2x','y = x + 23'],
+ s:['Proportional: m = [y|x] = [25|2] = 12.5 (12.5 m every second)','Check another row: 100 ÷ 8 = 12.5 ✓','The line goes through 0, so b = 0 → <b>y = 12.5x</b>']},
+{t:'Equation from a graph',q:'What is the equation of this line?',g:{m:5/3,b:3,pts:[[-3,-2],[0,3]]},a:['y = [5|3]x + 3','y = −[5|3]x + 3','y = [3|5]x + 3','y = [5|3]x − 2'],
+ s:['b is where the line crosses the y-axis: (0, 3) → b = 3','From (−3, −2) to (0, 3): up 5, right 3 → m = [5|3]','The line goes <b>up</b> from left to right → positive slope','y = [5|3]x + 3'],
+ y:'On the Kuta worksheet (Writing Linear Equations #4) you wrote −[5|3]. If the line goes up, the slope is positive.'},
+{t:'Standard → slope-intercept',q:'10x − 3y = −15',ask:'Rewrite as y = mx + b.',a:['y = [10|3]x + 5','y = −[10|3]x − 5','y = [10|3]x − 5','y = −10x + 5'],
+ s:['Subtract 10x: −3y = −10x − 15','Divide <b>every</b> term by −3','−10x ÷ (−3) = +[10|3]x, −15 ÷ (−3) = +5','y = [10|3]x + 5'],
+ y:'You wrote −[10|3]x − 5: you forgot that negative ÷ negative = positive.'},
+{t:'Standard → slope-intercept',q:'x − 3y = 3',ask:'Rewrite as y = mx + b.',a:['y = [1|3]x − 1','y = −[1|3]x − 1','y = [1|3]x + 1','y = 3x − 1'],
+ s:['Subtract x: −3y = −x + 3','Divide by −3: −x ÷ (−3) = +[1|3]x, 3 ÷ (−3) = −1','y = [1|3]x − 1'],
+ y:'You wrote −[1|3]x: same sign mistake. When you divide by a negative, every term changes sign.'},
+{t:'Standard → slope-intercept',q:'x + y = 4',ask:'Rewrite as y = mx + b.',a:['y = −x + 4','y = −x − 4','y = x + 4','y = x − 4'],
+ s:['Get y by itself: subtract x from both sides','y = −x + 4','The 4 didn’t move, so its sign doesn’t change'],
+ y:'You wrote −x − 4: only the term you move (x) changes sign.'},
+{t:'Standard → slope-intercept',q:'4x + 2y = −8',ask:'Rewrite it and find where the graph starts.',a:['y = −2x − 4, start at (0, −4)','y = 2x − 4, start at (0, −4)','y = −2x − 4, start at (−4, 0)','y = −4x − 8, start at (0, −8)'],
+ s:['Subtract 4x: 2y = −4x − 8','Divide by 2: y = −2x − 4 (simplify [−4|2] to −2 right away)','Plot (0, −4) on the y-axis, then go down 2, right 1'],eg:{m:-2,b:-4,pts:[[0,-4],[1,-6]]},
+ y:'On Lesson 2-4 Quiz (#7) your equation was right but the graph was wrong: the line went up. A negative slope means the line goes down. Your teacher also asked you to write −2 instead of −[4|2].'},
+{t:'Graphing',q:'y = [7|2]x − 2',ask:'How do you graph it?',a:['Plot (0, −2), then up 7, right 2','Plot (0, 2), then up 7, right 2','Plot (0, −2), then up 2, right 7','Plot (−2, 0), then up 7, right 2'],
+ s:['b = −2 → first point on the y-axis: (0, −2)','m = [7|2] = [rise|run] → up 7, right 2 → point (2, 5)','Connect the two points with a line'],eg:{m:3.5,b:-2,pts:[[0,-2],[2,5]]}},
+{t:'Special lines',q:'x = 5',ask:'What does the graph look like?',a:['A vertical line through x = 5','A horizontal line through y = 5','A line through (0, 0) and (5, 5)','A single point (5, 0)'],
+ s:['x = 5 means every point has x = 5 and any y: (5, 0), (5, 3), (5, −2)','Those points stack on top of each other → a <b>vertical</b> line'],eg:{x:5},
+ y:'On the first Kuta worksheet (#8) you drew a horizontal line.',r:'x = number → vertical |. y = number → horizontal —.'},
+{t:'Inequalities',q:'y ≤ −[8|3]x − 3',ask:'Which kind of line, and where do you shade?',a:['Solid line, shade below','Dashed line, shade below','Solid line, shade above','Dashed line, shade above'],
+ s:['≤ or ≥ → <b>solid</b> line (points on the line count)','y ≤ … → shade <b>below</b> the line','To draw it: plot (0, −3), then down 8, right 3'],eg:{m:-8/3,b:-3,sh:-1},
+ r:'≤ ≥ → solid. &lt; &gt; → dashed. y &lt; or y ≤ → below. y &gt; or y ≥ → above.'},
+{t:'Inequalities',q:'y > −[2|5]x − 4',ask:'Which kind of line, and where do you shade?',a:['Dashed line, shade above','Solid line, shade above','Dashed line, shade below','Solid line, shade below'],
+ s:['&gt; with no line under it → <b>dashed</b> (points on the line don’t count)','y &gt; … → shade <b>above</b>','Plot (0, −4), then down 2, right 5'],eg:{m:-2/5,b:-4,sh:1,d:1}},
+{t:'Inequalities',q:'y < −[3|4]x − 2',ask:'Which kind of line, and where do you shade?',a:['Dashed line, shade below','Solid line, shade below','Dashed line, shade above','Solid line, shade above'],
+ s:['&lt; → dashed','y &lt; … → below','Plot (0, −2), then down 3, right 4'],eg:{m:-3/4,b:-2,sh:-1,d:1}},
+{t:'Inequalities',q:'x ≥ 4',ask:'Which kind of line, and where do you shade?',a:['Solid vertical line x = 4, shade right','Solid vertical line x = 4, shade left','Dashed vertical line x = 4, shade right','Solid horizontal line y = 4, shade above'],
+ s:['x = 4 is a vertical line','≥ → solid','x ≥ 4 means x is bigger than 4, and bigger x values are on the <b>right</b>'],eg:{x:4,sh:1}},
+{t:'Word problem',q:'Gym: $25 to sign up, plus $10 per month.',ask:'What is the total cost (y) after x months?',a:['y = 10x + 25','y = 25x + 10','y = 35x','y = 10x − 25'],
+ s:['m is what repeats every month: $10 → m = 10','b is what you pay once at the start: $25 → b = 25','y = 10x + 25 (like Danny: y = 3x + 45)']}
+];
+const N=Q.length,res=Array(N).fill(null);let cur=0,order=[],queue=[...Array(N).keys()];
+document.getElementById('cnt').textContent=N;const KEY='ty-quiz-mid-en';try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.length===N)s.forEach((v,i)=>res[i]=v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}};
+const P=v=>130+v*20,Y=v=>130-v*20;
+function graph(o){
+  let h=`<svg class="g" viewBox="0 0 260 260" role="img" aria-label="graph"><defs><clipPath id="c${o.id}"><rect x="10" y="10" width="240" height="240"/></clipPath></defs><g stroke="var(--grid)" stroke-width="1">`;
+  for(let i=-6;i<=6;i++)h+=`<line x1="${P(i)}" y1="10" x2="${P(i)}" y2="250"/><line x1="10" y1="${Y(i)}" x2="250" y2="${Y(i)}"/>`;
+  h+=`</g><g stroke="var(--mut)" stroke-width="1.5"><line x1="10" y1="130" x2="250" y2="130"/><line x1="130" y1="10" x2="130" y2="250"/></g><g fill="var(--mut)" font-size="10" font-family="Figtree">`;
+  for(const i of [-4,-2,2,4])h+=`<text x="${P(i)}" y="143" text-anchor="middle">${i}</text><text x="124" y="${Y(i)+3}" text-anchor="end">${i}</text>`;
+  h+=`<text x="244" y="124">x</text><text x="136" y="20">y</text></g><g clip-path="url(#c${o.id})">`;
+  const da=o.d?' stroke-dasharray="7 6"':'';
+  if(o.x!=null){if(o.sh)h+=`<rect x="${o.sh>0?P(o.x):10}" y="10" width="${o.sh>0?250-P(o.x):P(o.x)-10}" height="240" fill="#e6ff2e" opacity=".45"/>`;
+    h+=`<line x1="${P(o.x)}" y1="10" x2="${P(o.x)}" y2="250" stroke="var(--blue)" stroke-width="3"${da}/>`}
+  else{const a=-7,b=7,ya=o.m*a+o.b,yb=o.m*b+o.b;
+    if(o.sh){const e=o.sh>0?-40:300;h+=`<polygon points="${P(a)},${Y(ya)} ${P(b)},${Y(yb)} ${P(b)},${e} ${P(a)},${e}" fill="#e6ff2e" opacity=".45"/>`}
+    h+=`<line x1="${P(a)}" y1="${Y(ya)}" x2="${P(b)}" y2="${Y(yb)}" stroke="var(--blue)" stroke-width="3"${da}/>`}
+  for(const [px,py] of o.pts||[])h+=`<circle cx="${P(px)}" cy="${Y(py)}" r="5" fill="var(--red)"/>`;
+  return h+'</g></svg>'}
+function dots(){document.getElementById('dots').innerHTML=Q.map((_,i)=>`<button class="${res[i]===true?'ok':res[i]===false?'bad':''}${i===cur?' on':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}
+function show(i){cur=i;const q=Q[i];order=q.a.map((_,k)=>k).sort(()=>Math.random()-.5);
+  document.getElementById('card').innerHTML=`<span class="tag">${i+1} of ${N} · ${q.t}</span><p class="q">${F(q.q)}</p>${q.ask?`<p class="ask">${q.ask}</p>`:q.g?'':'<p class="ask">Solve the equation.</p>'}${q.g?graph({...q.g,id:'q'}):''}<div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${j+1}</span><span>${F(q.a[k])}</span></button>`).join('')}</div><div id="fb"></div>`;
+  dots();window.scrollTo({top:0,behavior:'smooth'})}
+function pick(k){const q=Q[cur],ok=k===0;if(document.querySelector('.opt:disabled'))return;
+  if(res[cur]===null)res[cur]=ok;save();
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===0)b.classList.add('right');else if(v===k)b.classList.add('wrong')});
+  const last=queue.indexOf(cur)===queue.length-1;
+  document.getElementById('fb').innerHTML=`<div class="mark ${ok?'ok':'bad'}">${ok?'✓ Correct!':'✗ Not quite'}</div><div class="ex"><b>How to solve it:</b><ol>${q.s.map(x=>`<li>${F(x)}</li>`).join('')}</ol>${q.eg?graph({...q.eg,id:'e'}):''}${q.y?`<p class="you">${F(q.y)}</p>`:''}${q.r?`<p class="rule">${F(q.r)}</p>`:''}</div><div class="row"><button class="btn" id="next">${last?'See results':'Next →'}</button></div>`;
+  dots();document.getElementById('next').focus({preventScroll:true})}
+function next(){const p=queue.indexOf(cur);if(p<queue.length-1)show(queue[p+1]);else end()}
+function end(){const good=res.filter(v=>v===true).length,bad=res.map((v,i)=>v===false?i:-1).filter(i=>i>=0);
+  document.getElementById('card').innerHTML=`<span class="tag">Results</span><div class="score">${good} / ${N}</div><p>${good===N?'Perfect. You are ready for the test!':good>=N*.8?'Almost there. Go over your mistakes once more.':'Redo your mistakes, then take the whole quiz again. It will get easier.'}</p>${bad.length?`<b>Review these:</b><ul class="list">${bad.map(i=>`<li>${i+1}. ${Q[i].t}: ${F(Q[i].q)}</li>`).join('')}</ul>`:''}<div class="row">${bad.length?'<button class="btn" id="redo">Redo mistakes</button>':''}<button class="btn ghost" id="restart">Start over</button></div>`;
+  cur=-1;dots()}
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)return pick(+o.dataset.k);
+  const d=e.target.closest('.dots button');if(d){queue=[...Array(N).keys()];return show(+d.dataset.i)}
+  const id=e.target.id;if(id==='next')next();
+  if(id==='redo'){queue=res.map((v,i)=>v===false?i:-1).filter(i=>i>=0);queue.forEach(i=>res[i]=null);save();show(queue[0])}
+  if(id==='restart'){res.fill(null);save();queue=[...Array(N).keys()];show(0)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const n=+e.key;
+  const b=document.querySelectorAll('.opt');if(n>=1&&n<=b.length&&!b[0].disabled)b[n-1].click();else if(e.key==='Enter'&&document.getElementById('next'))next()});
+const first=res.findIndex(v=>v===null);if(first<0)end();else show(first);
+}
+</script>
+</body>
+</html>
